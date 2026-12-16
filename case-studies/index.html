@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solar EPC Case Studies | Tamil Nadu & Kerala | Suntastic Engineering</title>
+    <meta name="description" content="Explore verified Suntastic Engineering rooftop, utility solar, defense, public-sector and BESS projects across Tamil Nadu, Kerala and Diu.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://suntasticsolarsystems.com/case-studies/">
+    <meta name="theme-color" content="#1E103C">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Solar EPC Case Studies | Suntastic Engineering">
+    <meta property="og:description" content="Verified rooftop, utility solar, public-sector and BESS project profiles from Suntastic Engineering.">
+    <meta property="og:url" content="https://suntasticsolarsystems.com/case-studies/">
+    <meta property="og:site_name" content="Suntastic Engineering">
+    <meta property="og:image" content="https://suntasticsolarsystems.com/images/logo.png">
+    <link rel="icon" href="/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="case-studies.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] } } } };
+    </script>
+    <script src="case-studies-data.js" defer></script>
+    <script src="case-studies.js" defer></script>
+</head>
+<body class="cs-page font-sans antialiased">
+    <header class="sticky top-0 z-50 border-b border-pink-100 bg-white/95 backdrop-blur-xl">
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
+            <a href="../index.html" aria-label="Suntastic Engineering home"><img src="../images/logo.png" alt="Suntastic Engineering" class="h-14 w-auto"></a>
+            <nav class="hidden items-center gap-7 text-sm font-medium text-slate-700 md:flex" aria-label="Main navigation">
+                <a href="/residential.html">Residential Rooftop</a>
+                <a href="/commercial-industrial.html">Commercial &amp; Industrial</a>
+                <a href="/calculator.html">Solar Calculator</a>
+                <a href="/case-studies/" aria-current="page" class="font-semibold text-pink-600">Case Studies</a>
+            </nav>
+            <a href="/commercial-industrial.html#consultation" class="rounded-full bg-gradient-to-r from-orange-500 via-pink-600 to-fuchsia-600 px-4 py-2.5 text-sm font-semibold text-white">Talk to our team</a>
+        </div>
+    </header>
+    <main>
+        <section class="cs-hero">
+            <div class="cs-section-shell">
+                <p class="cs-eyebrow">Suntastic Engineering · Project proof</p>
+                <h1>Solar projects built for real-world energy needs</h1>
+                <p class="cs-hero-copy">Browse rooftop, utility, public-sector and grid projects by buyer segment. Figures shown are drawn from the company profile; unpublished savings, payback and delivery timelines are not assumed.</p>
+            </div>
+        </section>
+        <section class="cs-halo-shell" aria-label="Verified credentials">
+            <div class="cs-section-shell">
+                <trust-halo-bar></trust-halo-bar>
+            </div>
+        </section>
+        <section class="cs-filter-shell cs-section-shell" aria-label="Filter case studies">
+            <div class="cs-filter-row" role="group" aria-label="Filter projects by buyer type">
+                <button class="cs-filter is-active" type="button" data-case-filter="all" aria-pressed="true">All</button>
+                <button class="cs-filter" type="button" data-case-filter="residential" aria-pressed="false">Residential &amp; Subsidy</button>
+                <button class="cs-filter" type="button" data-case-filter="industrial" aria-pressed="false">C&amp;I Industrial &amp; Campus</button>
+                <button class="cs-filter" type="button" data-case-filter="open-access" aria-pressed="false">Open Access &amp; Utility</button>
+                <button class="cs-filter" type="button" data-case-filter="defense" aria-pressed="false">Defense &amp; Govt</button>
+                <button class="cs-filter" type="button" data-case-filter="bess" aria-pressed="false">BESS &amp; Grid</button>
+            </div>
+        </section>
+        <section class="cs-grid-section cs-section-shell" aria-label="Case studies and regional proof">
+            <div id="case-study-grid" class="cs-card-grid" aria-live="polite"></div>
+        </section>
+        <section class="cs-section-shell">
+            <div class="cs-cta-panel">
+                <p class="cs-eyebrow">Plan your next project</p>
+                <h2>Discuss a rooftop, utility or grid project with our team</h2>
+                <a class="cs-button" href="/commercial-industrial.html#consultation">Request an EPC assessment</a>
+            </div>
+        </section>
+    </main>
+    <footer class="cs-footer">
+        <p>Suntastic Engineering Private Limited</p>
+        <p><a href="/index.html">Home</a> · <a href="/residential.html">Residential</a> · <a href="/commercial-industrial.html">Commercial &amp; Industrial</a></p>
+    </footer>
+</body>
+</html>

@@ -205,6 +205,11 @@
             backdrop-filter: blur(4px);
         }
 
+        #calc-bill-input {
+            width: clamp(8rem, 42vw, 22rem);
+            max-width: 100%;
+        }
+
         /* Large-screen scale-up (>=1700px wide, matches index.html) */
         @media (min-width: 1700px) {
             html {
@@ -420,7 +425,7 @@
 
                         <!-- Bill (Primary Input) -->
                         <div class="pt-8">
-                            <label for="calc-bill-input" class="text-xs uppercase tracking-wider text-pink-600 font-semibold block">
+                            <label id="calc-bill-label" for="calc-bill-input" class="text-xs uppercase tracking-wider text-pink-600 font-semibold block">
                                 Energy charges · 2 months
                             </label>
                             <div class="mt-2 flex flex-wrap items-baseline gap-2">
@@ -429,10 +434,10 @@
                                     inputmode="numeric"
                                     aria-describedby="calc-units-est bill-limit-note"
                                     class="w-40 sm:w-56 text-4xl sm:text-5xl font-semibold tracking-tight text-indigo-950 bg-transparent outline-none border-b-2 border-dashed border-pink-200 focus:border-pink-600 tabular-nums transition-colors" />
-                                <span class="text-base text-slate-500 font-normal">per 2 months</span>
+                                <span id="calc-bill-period" class="text-base text-slate-500 font-normal">per 2 months</span>
                             </div>
                             <p id="calc-units-est" class="mt-2 text-xs text-slate-500 tabular-nums" aria-live="polite"></p>
-                            <p id="bill-limit-note" class="mt-1 text-xs text-slate-400">Enter any amount up to ₹1 quadrillion. The slider below is a quick adjuster for smaller bills.</p>
+                            <p id="bill-limit-note" class="mt-1 text-xs text-slate-400">Enter any amount up to ₹1 quadrillion. The slider is a quick adjuster for smaller bills.</p>
                             <p class="mt-1 text-xs text-slate-400">Enter energy charges only, excluding fixed charges and taxes.</p>
                             <div id="calc-units-fallback" class="hidden mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
                                 <p id="calc-units-fallback-message" class="text-sm text-amber-950 leading-relaxed" role="status" aria-live="polite"></p>
@@ -448,18 +453,10 @@
                         <div class="pt-6 pb-8">
                             <input type="range" id="bill-slider" min="500" max="20000" step="100" value="3600" class="minimal-slider"
                                 aria-label="2-month bill amount" />
-                            <div class="flex flex-wrap items-center gap-2 mt-5">
+                            <p id="bill-slider-range" class="mt-2 text-xs text-slate-400 tabular-nums" aria-live="polite"></p>
+                            <div class="flex flex-wrap items-center gap-2 mt-5" id="calc-quick-picks">
                                 <span class="text-xs text-slate-400 mr-1">Quick pick:</span>
-                                <button type="button" data-bill="1500"
-                                    class="calc-chip px-3.5 py-1.5 rounded-full border border-pink-200 text-xs font-medium text-slate-600 hover:border-pink-500 hover:text-pink-600 transition tabular-nums">₹1,500</button>
-                                <button type="button" data-bill="3000"
-                                    class="calc-chip px-3.5 py-1.5 rounded-full border border-pink-200 text-xs font-medium text-slate-600 hover:border-pink-500 hover:text-pink-600 transition tabular-nums">₹3,000</button>
-                                <button type="button" data-bill="5000"
-                                    class="calc-chip px-3.5 py-1.5 rounded-full border border-pink-200 text-xs font-medium text-slate-600 hover:border-pink-500 hover:text-pink-600 transition tabular-nums">₹5,000</button>
-                                <button type="button" data-bill="8000"
-                                    class="calc-chip px-3.5 py-1.5 rounded-full border border-pink-200 text-xs font-medium text-slate-600 hover:border-pink-500 hover:text-pink-600 transition tabular-nums">₹8,000</button>
-                                <button type="button" data-bill="12000"
-                                    class="calc-chip px-3.5 py-1.5 rounded-full border border-pink-200 text-xs font-medium text-slate-600 hover:border-pink-500 hover:text-pink-600 transition tabular-nums">₹12,000</button>
+                                <div id="calc-quick-pick-buttons" class="flex flex-wrap items-center gap-2"></div>
                             </div>
                         </div>
 
@@ -501,7 +498,7 @@
                                 <span id="out-bill-after-sub" class="result-value min-w-0 break-words text-xs text-slate-500 mt-1 block tabular-nums"></span>
                             </div>
                             <div class="min-w-0 lg:border-l lg:border-pink-100 lg:pl-8">
-                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block">Saving per 2 months</span>
+                                <span id="out-saving-label" class="text-xs text-slate-400 uppercase tracking-wider font-semibold block">Saving per 2 months</span>
                                 <span id="out-saving" class="result-value min-w-0 break-words leading-tight text-xl sm:text-2xl lg:text-3xl font-semibold text-teal-600 mt-2 block tabular-nums">—</span>
                                 <span id="out-saving-sub" class="result-value min-w-0 break-words text-xs text-slate-500 mt-1 block tabular-nums"></span>
                             </div>
@@ -896,7 +893,7 @@
             }
 
             function unitsFromBill(bill2, billFn, profile) {
-                if (profile !== 'residential') return { units: bill2 / 2 / CFG.commercialRatePerUnit, matches: true };
+                if (profile !== 'residential') return { units: bill2 / CFG.commercialRatePerUnit, matches: true };
                 let lo = 0, hi = Math.max(5000, bill2 / 2);
                 for (let i = 0; i < 60; i++) {
                     const mid = (lo + hi) / 2;
@@ -913,9 +910,10 @@
                 const inverse = unitsFromBill(bill2, billFn, profile);
                 const units = bimonthlyUnitsOverride === null ? inverse.units : bimonthlyUnitsOverride / 2;
                 const billNow = billFn(units);
-                const inputMatches = amountsMatch(billNow * 2, bill2);
+                const periodMonths = profile === 'residential' ? 2 : 1;
+                const inputMatches = amountsMatch(billNow * periodMonths, bill2);
                 const requiresUnits = profile === 'residential' && bimonthlyUnitsOverride === null && !inverse.matches;
-                const ctx = { units, region, profile, billFn, billNow };
+                const ctx = { units, region, profile, billFn, billNow, periodMonths };
                 const maxKw = Math.max(CFG.maxKw, Math.ceil((units * 12 / CFG.yieldKwhPerKw[region]) * 2) / 2);
                 const candidates = new Set();
                 for (let k = 0.5; k <= Math.min(maxKw, CFG.maxKw); k += 0.5) candidates.add(k);
@@ -936,6 +934,20 @@
             const $ = id => document.getElementById(id);
             const state = { bill: 3600, region: 'tn', profile: 'residential', bimonthlyUnitsOverride: null, kw: null };
             let last = null;
+            const BILL_SLIDER_SETTINGS = {
+                residential: {
+                    min: 500, max: 20000, step: 100, periodMonths: 2,
+                    quickPicks: [1500, 3000, 5000, 8000, 12000]
+                },
+                business: {
+                    min: 500, max: 500000, step: 100, periodMonths: 1,
+                    quickPicks: [10000, 50000, 100000, 250000, 500000]
+                },
+                enterprise: {
+                    min: 1000, max: 10000000, step: 100, periodMonths: 1,
+                    quickPicks: [100000, 500000, 1000000, 5000000, 10000000]
+                }
+            };
 
             const INR_SCALES = [
                 { limit: 1e15, unit: 1e15, label: 'quadrillion' },
@@ -1096,6 +1108,40 @@
                 slider.style.setProperty('--slider-pct', `${pct.toFixed(1)}%`);
             }
 
+            function syncBillControls() {
+                const settings = BILL_SLIDER_SETTINGS[state.profile];
+                const slider = $('bill-slider');
+                const period = settings.periodMonths === 2 ? '2 months' : 'month';
+                slider.min = settings.min;
+                slider.max = settings.max;
+                slider.step = settings.step;
+                slider.value = Math.min(settings.max, Math.max(settings.min, state.bill));
+                slider.setAttribute('aria-label', settings.periodMonths === 2 ? '2-month bill amount' : 'Monthly bill amount');
+
+                setText('calc-bill-label', settings.periodMonths === 2 ? 'Energy charges · 2 months' : 'Monthly energy charges');
+                setText('calc-bill-period', settings.periodMonths === 2 ? 'per 2 months' : 'per month');
+                setText('bill-limit-note', 'Type an amount up to ' + inr(CFG.maxBill) + '; slider range: '
+                    + inr(settings.min) + '–' + inr(settings.max) + ' per ' + period + '.');
+                setText('bill-slider-range', 'Slider range: ' + inr(settings.min) + '–' + inr(settings.max) + ' per ' + period);
+
+                const quickPicks = $('calc-quick-pick-buttons');
+                quickPicks.replaceChildren();
+                settings.quickPicks.forEach(function (amount) {
+                    const button = document.createElement('button');
+                    const active = amount === state.bill;
+                    button.type = 'button';
+                    button.dataset.bill = amount;
+                    button.setAttribute('aria-pressed', String(active));
+                    button.className = 'calc-chip px-3.5 py-1.5 rounded-full border text-xs font-medium transition tabular-nums '
+                        + (active
+                            ? 'border-pink-600 text-pink-700 bg-pink-50 font-semibold'
+                            : 'border-pink-200 text-slate-600 hover:border-pink-500 hover:text-pink-600');
+                    button.textContent = inr(amount);
+                    button.addEventListener('click', function () { setBill(amount, true); });
+                    quickPicks.appendChild(button);
+                });
+            }
+
             function render() {
                 const a = analyse(state.bill, state.region, state.profile, state.bimonthlyUnitsOverride);
                 const { ctx, rec, zero } = a;
@@ -1104,6 +1150,7 @@
                     : rec;
                 last = { a, sel, billNow: ctx.billNow };
 
+                syncBillControls();
                 updateSliderFill();
 
                 const fallback = $('calc-units-fallback');
@@ -1117,7 +1164,9 @@
                         ? (usingManualUnits ? 'Using your entered consumption: ' : '≈ ')
                             + Math.round(ctx.units * 2).toLocaleString('en-IN') + ' units per 2 months ('
                             + Math.round(ctx.units).toLocaleString('en-IN') + ' a month)'
-                        : 'Business estimate at ₹' + CFG.commercialRatePerUnit + '/unit: ≈ ' + Math.round(ctx.units * 2).toLocaleString('en-IN') + ' units per 2 months');
+                        : 'Business estimate at ₹' + CFG.commercialRatePerUnit + '/unit: ≈ '
+                            + Math.round(ctx.units * ctx.periodMonths).toLocaleString('en-IN')
+                            + ' units per ' + (ctx.periodMonths === 2 ? '2 months' : 'month'));
                 if (usingManualUnits && !a.requiresUnits) {
                     setText('calc-units-fallback-message', a.inputMatches
                         ? 'Using the consumption you entered. The modeled energy charges match your entered amount.'
@@ -1142,11 +1191,14 @@
                 }
                 setText('calc-badge', sel.kw === rec.kw ? 'Best value' : (zero && sel.kw === zero.kw ? '₹0-bill size' : 'Custom size'));
 
-                setMoneyText('out-bill-after', sel.billAfter * 2, '', ' / 2 mo');
-                setMoneyText('out-bill-after-sub', ctx.billNow * 2, 'from ', ' / 2 mo');
-                setMoneyText('out-saving', sel.monthlySaving * 2, '', ' / 2 mo');
+                const periodSuffix = ctx.periodMonths === 2 ? ' / 2 mo' : ' / mo';
+                setText('out-saving-label', ctx.periodMonths === 2 ? 'Saving per 2 months' : 'Saving per month');
+                setMoneyText('out-bill-after', sel.billAfter * ctx.periodMonths, '', periodSuffix);
+                setMoneyText('out-bill-after-sub', ctx.billNow * ctx.periodMonths, 'from ', periodSuffix);
+                setMoneyText('out-saving', sel.monthlySaving * ctx.periodMonths, '', periodSuffix);
                 setMoneyText('out-saving-sub', sel.monthlySaving * 12, '', ' a year, before running costs');
-                setText('out-gen', compactQuantity(sel.genM1 * 2) + ' units / 2 mo');
+                setText('out-gen', compactQuantity(sel.genM1 * ctx.periodMonths)
+                    + ' units / ' + (ctx.periodMonths === 2 ? '2 mo' : 'mo'));
                 setText('out-gen-sub', compactQuantity(sel.yearlyGen1) + ' units a year');
                 setText('out-area', compactQuantity(sel.kw * CFG.roofSqftPerKw[0]) + '–' + compactQuantity(sel.kw * CFG.roofSqftPerKw[1]) + ' sq.ft');
                 if (state.profile === 'residential') setMoneyText('out-subsidy', sel.central + sel.state);
@@ -1187,8 +1239,7 @@
 
                 document.querySelectorAll('.calc-chip').forEach(function (c) {
                     const on = Number(c.dataset.bill) === state.bill;
-                    ['border-pink-600', 'text-pink-700', 'bg-pink-50', 'font-semibold'].forEach(cls => c.classList.toggle(cls, on));
-                    ['border-pink-200', 'text-slate-600'].forEach(cls => c.classList.toggle(cls, !on));
+                    c.setAttribute('aria-pressed', String(on));
                 });
 
                 const regOn = ['bg-gradient-to-r', 'from-orange-500', 'via-pink-600', 'to-fuchsia-600', 'text-white', 'shadow-sm', 'font-semibold'];
@@ -1212,7 +1263,6 @@
                 state.bimonthlyUnitsOverride = null;
                 $('calc-units-input').value = '';
                 state.kw = null;
-                $('bill-slider').value = Math.min(n, 20000);
                 if (writeBack) $('calc-bill-input').value = n;
                 render();
             }
@@ -1256,9 +1306,6 @@
                         render();
                     });
                 });
-                document.querySelectorAll('.calc-chip').forEach(function (btn) {
-                    btn.addEventListener('click', function () { setBill(btn.dataset.bill, true); });
-                });
                 document.querySelectorAll('.calc-region').forEach(function (btn) {
                     btn.addEventListener('click', function () { state.region = btn.dataset.region; state.kw = null; render(); });
                 });
@@ -1273,7 +1320,7 @@
 
             // Redirects back to index.html#consultation and pre-fills the monthly bill
             window.selectSystemAndScroll = function () {
-                const monthlyBill = Math.round(state.bill / 2);
+                const monthlyBill = Math.round(state.bill / (state.profile === 'residential' ? 2 : 1));
                 const type = state.profile === 'residential'
                     ? 'Residential'
                     : state.profile === 'enterprise' ? 'Industrial' : 'Commercial';
