@@ -468,8 +468,10 @@
                                 <div class="mt-3 flex flex-wrap items-center gap-4">
                                     <button id="calc-size-minus" type="button" aria-label="Decrease system size" data-detailed-control
                                         class="w-10 h-10 rounded-full border border-pink-200 hover:border-transparent hover:bg-gradient-to-r hover:from-orange-500 hover:to-pink-600 hover:text-white text-lg leading-none text-indigo-950 transition">−</button>
-                                    <span id="calc-size"
-                                        class="text-3xl font-semibold tracking-tight text-indigo-950 min-w-[5.5rem] text-center tabular-nums">—</span>
+                                    <input id="calc-size-input" type="number" inputmode="decimal" min="0.5" step="0.5" value="2"
+                                        aria-label="System size in kilowatts" aria-describedby="calc-size-error"
+                                        class="w-32 sm:w-40 text-3xl font-semibold tracking-tight text-indigo-950 bg-transparent outline-none border-b-2 border-dashed border-transparent focus:border-pink-600 text-center tabular-nums transition-colors" />
+                                    <span class="text-base text-slate-500 font-normal">kW</span>
                                     <button id="calc-size-plus" type="button" aria-label="Increase system size" data-detailed-control
                                         class="w-10 h-10 rounded-full border border-pink-200 hover:border-transparent hover:bg-gradient-to-r hover:from-orange-500 hover:to-pink-600 hover:text-white text-lg leading-none text-indigo-950 transition">+</button>
                                     <span id="calc-badge"
@@ -477,6 +479,7 @@
                                         Best value
                                     </span>
                                 </div>
+                                <p id="calc-size-error" class="hidden mt-2 text-xs text-rose-600" aria-live="polite"></p>
                             </div>
                             <div class="flex flex-wrap gap-3 text-xs font-medium" data-detailed-control>
                                 <button id="calc-btn-rec" type="button"
@@ -995,6 +998,16 @@
                 el.title = 'Full estimate: ' + prefix + inrExact(amount) + suffix;
             };
 
+            function setSystemSizeError(message) {
+                const input = $('calc-size-input');
+                const error = $('calc-size-error');
+                input.setCustomValidity(message);
+                input.toggleAttribute('aria-invalid', Boolean(message));
+                input.classList.toggle('border-rose-500', Boolean(message));
+                error.textContent = message;
+                error.classList.toggle('hidden', !message);
+            }
+
             function showBillLimitDialog() {
                 const dialog = $('bill-limit-dialog');
                 $('calc-bill-input').value = state.bill;
@@ -1150,6 +1163,13 @@
                     : rec;
                 last = { a, sel, billNow: ctx.billNow };
 
+                const sizeInput = $('calc-size-input');
+                sizeInput.max = a.maxKw;
+                if (document.activeElement !== sizeInput) {
+                    sizeInput.value = String(sel.kw);
+                    setSystemSizeError('');
+                }
+
                 syncBillControls();
                 updateSliderFill();
 
@@ -1181,7 +1201,6 @@
                 }
                 syncProfileButtons();
 
-                setText('calc-size', kwTxt(sel.kw));
                 const zeroIsRec = zero && zero.kw === rec.kw;
                 setText('calc-btn-rec', 'Best value · ' + kwTxt(rec.kw) + (zeroIsRec ? ' (₹0 bill)' : ''));
                 const zb = $('calc-btn-zero');
@@ -1277,12 +1296,38 @@
                 render();
             }
 
+            function updateSystemSizeFromInput(showMissingError) {
+                const input = $('calc-size-input');
+                if (input.value.trim() === '') {
+                    setSystemSizeError(showMissingError ? 'Enter a system size in kW.' : '');
+                    return;
+                }
+
+                const kw = Number(input.value);
+                const maxKw = last ? last.a.maxKw : CFG.maxKw;
+                let error = '';
+                if (!Number.isFinite(kw) || kw < 0.5 || kw > maxKw) {
+                    error = 'Enter a system size from 0.5 to '
+                        + maxKw.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' kW.';
+                } else if (Math.abs(kw * 2 - Math.round(kw * 2)) > 1e-8) {
+                    error = 'Use 0.5 kW increments.';
+                }
+                setSystemSizeError(error);
+                if (error) return;
+
+                state.kw = kw;
+                render();
+            }
+
             function init() {
                 const slider = $('bill-slider'), billIn = $('calc-bill-input'), unitsIn = $('calc-units-input');
+                const sizeIn = $('calc-size-input');
                 setResultsView(false);
                 slider.addEventListener('input', function () { setBill(slider.value, true); });
                 billIn.addEventListener('input', function () { if (billIn.value !== '') setBill(billIn.value, false); });
                 billIn.addEventListener('change', function () { setBill(billIn.value, true); });
+                sizeIn.addEventListener('input', function () { updateSystemSizeFromInput(false); });
+                sizeIn.addEventListener('change', function () { updateSystemSizeFromInput(true); });
                 unitsIn.addEventListener('input', function () {
                     const value = unitsIn.value;
                     const units = value === '' ? NaN : Number(value);
