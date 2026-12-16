@@ -1309,8 +1309,8 @@
                 document.querySelectorAll('.calc-region').forEach(function (btn) {
                     btn.addEventListener('click', function () { state.region = btn.dataset.region; state.kw = null; render(); });
                 });
-                $('calc-size-minus').addEventListener('click', function () { step(-0.5); });
-                $('calc-size-plus').addEventListener('click', function () { step(0.5); });
+                $('calc-size-minus').addEventListener('click', function () { step(-1); });
+                $('calc-size-plus').addEventListener('click', function () { step(1); });
                 $('calc-btn-rec').addEventListener('click', function () { state.kw = null; render(); });
                 $('calc-btn-zero').addEventListener('click', function () {
                     if (last && last.a.zero) { state.kw = last.a.zero.kw; render(); }
