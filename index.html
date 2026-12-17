@@ -165,40 +165,16 @@
             outline-offset: 2px;
         }
 
-        /* Sun-Cycle Showpiece Section: Rich Magenta-Solar-Prism Skies */
-        .sc-bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
-        .sc-bg.is-on { opacity: 1; }
-        .sc-dawn { background: linear-gradient(165deg, #2E1065 0%, #A21CAF 42%, #F43F5E 75%, #F59E0B 105%); }
+        /* Static performance section background */
+        .sc-bg { position: absolute; inset: 0; }
         .sc-noon { background: linear-gradient(155deg, #0C4A6E 0%, #2563EB 34%, #C026D3 74%, #F97316 115%); }
-        .sc-dusk { background: linear-gradient(165deg, #3B0764 0%, #BE185D 44%, #EC4899 72%, #F97316 105%); }
-        .sc-night { background: linear-gradient(165deg, #0B061E 0%, #1E1B4B 52%, #581C87 100%); }
 
-        /* Stat tabs: the active one is boxed with luminous magenta-gold glow */
+        /* Static performance highlights */
         .sc-stat {
             padding: 1.1rem .75rem; border-radius: .9rem; text-align: center;
             border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .78);
             background: rgba(255, 255, 255, .04);
-            transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s;
         }
-        .sc-stat:hover { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(244, 114, 182, .55); }
-        .sc-stat:focus-visible { outline: 2px solid #F472B6; outline-offset: 2px; }
-        .sc-stat.is-active {
-            color: #fff;
-            background: linear-gradient(135deg, rgba(236, 72, 153, .28), rgba(245, 158, 11, .22));
-            border-color: rgba(251, 191, 36, .85);
-            box-shadow: 0 0 0 3px rgba(236, 72, 153, .22), 0 12px 28px -10px rgba(236, 72, 153, .45);
-        }
-
-        /* Time-of-day button (top-right of the canvas) */
-        .sc-time {
-            position: absolute; top: .5rem; right: .5rem; display: inline-flex; align-items: center; gap: .5rem;
-            padding: .55rem .9rem; border-radius: 999px; font-size: .8rem; font-weight: 600; color: #fff;
-            background: linear-gradient(135deg, rgba(131, 24, 67, .65), rgba(30, 27, 75, .72));
-            border: 1px solid rgba(244, 114, 182, .55);
-            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .25s, border-color .25s;
-        }
-        .sc-time:hover { background: linear-gradient(135deg, rgba(190, 24, 93, .85), rgba(76, 29, 149, .85)); border-color: rgba(251, 191, 36, .8); }
-        .sc-time:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
         /* Optical Normalization for Client & Empanelment Cards */
         .client-logo-card,
@@ -496,7 +472,7 @@
             font-size: 11px;
         }
 
-        /* Ring stage — vertically balanced between header and No.1 EPC Contractor card */
+        /* Ring stage — vertically balanced below the panel header */
         .hof-stage {
             position: absolute;
             left: 50%;
@@ -987,16 +963,6 @@
                         </div>
                     </div>
 
-                    <!-- Achievement card -->
-                    <div class="hof-stack">
-                        <div class="hof-card hof-card-gold hof-anim" style="--d:.75s">
-                            <span class="hof-ic"><i class="fa-solid fa-trophy"></i></span>
-                            <span class="hof-txt">
-                                <strong>No.1 EPC Contractor</strong>
-                                <small>Rooftop &amp; Industrial Solar</small>
-                            </span>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -1131,42 +1097,36 @@
         </div>
     </section>
 
-    <!-- 3. SUN-CYCLE SHOWPIECE: four stats act as tabs, each morphs the canvas into its own scene -->
+    <!-- 3. STATIC PERFORMANCE HIGHLIGHTS -->
     <section id="sun-cycle" class="relative overflow-hidden text-white bg-[#1E103C]">
-        <div class="sc-bg sc-dawn" aria-hidden="true"></div>
-        <div class="sc-bg sc-noon is-on" aria-hidden="true"></div>
-        <div class="sc-bg sc-dusk" aria-hidden="true"></div>
-        <div class="sc-bg sc-night" aria-hidden="true"></div>
+        <div class="sc-bg sc-noon" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 mb-3">Performance</p>
             <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight max-w-2xl">Built around the sun. Engineered
                 for every hour of it.</h2>
 
-            <div class="sc-stats mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="Highlights">
-                <button type="button" class="sc-stat" data-scene="0" aria-pressed="false">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums"><span class="counter" data-target="25000">0</span>+</span>
+            <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="Highlights">
+                <div class="sc-stat">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">25,000+</span>
                     <span class="mt-1 block text-sm">installations completed</span>
-                </button>
-                <button type="button" class="sc-stat is-active" data-scene="1" aria-pressed="true">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums"><span class="counter" data-target="25">0</span> yrs</span>
+                </div>
+                <div class="sc-stat">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">25 yrs</span>
                     <span class="mt-1 block text-sm">performance warranty</span>
-                </button>
-                <button type="button" class="sc-stat" data-scene="2" aria-pressed="false">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">₹<span class="counter" data-target="100000">0</span></span>
+                </div>
+                <div class="sc-stat">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">₹1,00,000</span>
                     <span class="mt-1 block text-sm">maximum subsidy</span>
-                </button>
-                <button type="button" class="sc-stat" data-scene="3" aria-pressed="false">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums"><span class="counter" data-target="4.9" data-decimals="1">0.0</span>★</span>
+                </div>
+                <div class="sc-stat">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">4.9★</span>
                     <span class="mt-1 block text-sm">Google rating</span>
-                </button>
+                </div>
             </div>
 
             <div class="relative mt-6">
                 <canvas id="sun-canvas" class="w-full h-[300px] sm:h-[460px]" aria-hidden="true"></canvas>
-                <button id="sc-time" type="button" class="sc-time" aria-label="Time of day: Noon. Press to change.">
-                    <i id="sc-time-icon" class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i><span id="sc-time-label">Noon</span>
-                </button>
             </div>
         </div>
     </section>
@@ -2897,165 +2857,62 @@
             setTimeout(() => { btn.textContent = 'Request Custom Proposal'; form.reset(); }, 2500);
         }
 
-        // Sun-Cycle: ONE set of particles (dot + line) that morphs between four scenes, one per stat
+        // Draw a fixed particle scene for the performance section.
         (function () {
-            const sec = document.getElementById('sun-cycle');
             const cv = document.getElementById('sun-canvas');
-            if (!sec || !cv) return;
+            if (!cv) return;
             const ctx = cv.getContext('2d');
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const N = 318, TAU = Math.PI * 2, GA = Math.PI * (3 - Math.sqrt(5)), D = 3.5;
             const clamp = x => Math.max(0, Math.min(1, x));
-            const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+            const particles = new Float32Array(N * 8), point = new Float32Array(8);
+            for (let i = 0; i < N; i++) {
+                const column = Math.floor(i / 3), u = column / 105;
+                const x = (u - .5) * 3.2, z = Math.sin(u * TAU * .9) * .55 + (i % 3 - 1) * .14;
+                const bell = Math.exp(-Math.pow((u - .5) / .24, 2)), h = (bell + .06 + .03 * Math.sin(u * 18)) * .8;
+                point[0] = x; point[1] = -.4 + h; point[2] = z;
+                point[3] = x; point[4] = -.4; point[5] = z;
+                point[6] = 1; point[7] = 1;
+                particles.set(point, i * 8);
+            }
 
-            const PHASES = {
-                dawn:  { sun: 0.25, tint: [255, 180, 210], bg: '.sc-dawn',  icon: 'fa-cloud-sun',  label: 'Dawn' },
-                noon:  { sun: 1.00, tint: [254, 240, 138], bg: '.sc-noon',  icon: 'fa-sun',        label: 'Noon' },
-                dusk:  { sun: 0.40, tint: [244, 114, 182], bg: '.sc-dusk',  icon: 'fa-cloud-moon', label: 'Dusk' },
-                night: { sun: 0.03, tint: [192, 132, 252], bg: '.sc-night', icon: 'fa-moon',       label: 'Night' }
-            };
-            const ORDER = ['dawn', 'noon', 'dusk', 'night'];
-            let phase = 'noon', sun = 1, sunT = 1, tint = PHASES.noon.tint.slice();
-
-            const S = [
-                (i, t, o) => {
-                    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * GA, x = r * Math.cos(a), z = r * Math.sin(a);
-                    o[0] = x; o[1] = y; o[2] = z; o[3] = x * .9; o[4] = y * .9; o[5] = z * .9; o[6] = 1; o[7] = i % 9 ? 1 : 1.7;
-                },
-                (i, t, o) => {
-                    const c = Math.floor(i / 3), u = c / 105, x = (u - .5) * 3.2, z = Math.sin(u * TAU * .9 + t * .5) * .55 + (i % 3 - 1) * .14;
-                    const bell = Math.exp(-Math.pow((u - .5) / .24, 2)), h = (bell * sun + .06 + .03 * Math.sin(u * 18 + t * 2)) * .8;
-                    o[0] = x; o[1] = -.4 + h; o[2] = z; o[3] = x; o[4] = -.4; o[5] = z; o[6] = 1; o[7] = 1;
-                },
-                (i, t, o) => {
-                    const y = (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * GA, d = 1.15 + .08 * Math.sin(t * 1.5 + i * .7);
-                    const x = r * Math.cos(a), z = r * Math.sin(a);
-                    o[0] = x * d; o[1] = y * d - .55; o[2] = z * d; o[3] = x * .1; o[4] = y * .1 - .55; o[5] = z * .1; o[6] = 1; o[7] = i % 7 ? 1 : 1.5;
-                },
-                (i, t, o) => {
-                    const q = i / N, r = Math.sqrt(q) * 1.25, a = i * GA, x = r * Math.cos(a), z = r * Math.sin(a);
-                    const h = .08 + .55 * Math.pow(1 - q, 1.6) * (.6 + .4 * Math.sin(t * 1.2 + r * 5));
-                    o[0] = x; o[1] = -.4 + h; o[2] = z; o[3] = x; o[4] = -.4; o[5] = z; o[6] = q > .98 ? .2 : 1; o[7] = 1;
-                }
-            ];
-            const M = [
-                { z: (W, H) => Math.min(W * .4, H * .4),  p: .3,  oy: 0,   yaw: t => t * .25 },
-                { z: (W, H) => Math.min(W * .22, H * .62), p: .36, oy: .08, yaw: t => Math.sin(t * .25) * .12 },
-                { z: (W, H) => Math.min(W * .4, H * .72), p: .42, oy: .05, yaw: t => t * .07 },
-                { z: (W, H) => Math.min(W * .34, H * .62), p: .75, oy: .05, yaw: t => t * .15 }
-            ];
-
-            const fa = new Float32Array(N * 8), fb = new Float32Array(N * 8), o = new Float32Array(8), c = new Float32Array(8);
-            const fill = (arr, sc, t) => { for (let i = 0; i < N; i++) { S[sc](i, t, o); arr.set(o, i * 8); } };
-
-            let W = 0, H = 0, t = 0, m = 1, scene = 1, from = 1, running = false, raf = 0, last = 0;
-            let auto = !reduce, hover = false, idle = 0, px = 0, py = 0, pxT = 0, pyT = 0;
+            let W = 0, H = 0;
 
             function resize() {
                 const dpr = window.devicePixelRatio || 1;
                 W = cv.clientWidth; H = cv.clientHeight;
                 cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                if (!running) draw();
+                draw();
             }
 
             function draw() {
                 if (!W || !H) return;
-                const mixing = m < 1, eg = ease(m);
-                fill(fb, scene, t);
-                if (mixing) fill(fa, from, t);
-                const ma = M[from], mb = M[scene];
-                const zoom = ma.z(W, H) + (mb.z(W, H) - ma.z(W, H)) * eg;
-                const pitch = ma.p + (mb.p - ma.p) * eg + py * .08;
-                const oy = ma.oy + (mb.oy - ma.oy) * eg;
-                const ya = ma.yaw(t), d = (((mb.yaw(t) - ya + Math.PI) % TAU) + TAU) % TAU - Math.PI;
-                const yaw = ya + d * eg + px * .35;
+                const zoom = Math.min(W * .22, H * .62), pitch = .36, oy = .08, yaw = 0;
                 const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
                 const cx = W / 2, cyy = H / 2 + oy * H, P = [0, 0, 0, 0];
                 const pr = (x, y, z) => {
                     const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, s = D / (D - z2);
                     P[0] = cx + x1 * s * zoom; P[1] = cyy - y2 * s * zoom; P[2] = z2; P[3] = s;
                 };
-                const lum = .55 + .45 * sun;
                 ctx.clearRect(0, 0, W, H);
                 ctx.lineWidth = 1;
-                ctx.fillStyle = 'rgb(' + tint.map(Math.round).join(',') + ')';
+                ctx.fillStyle = 'rgb(254,240,138)';
                 for (let i = 0; i < N; i++) {
-                    const k = i * 8, w = mixing ? ease(clamp(m * 1.6 - .6 * i / N)) : 1;
-                    for (let j = 0; j < 8; j++) c[j] = mixing ? fa[k + j] + (fb[k + j] - fa[k + j]) * w : fb[k + j];
-                    pr(c[0], c[1], c[2]);
+                    const k = i * 8;
+                    pr(particles[k], particles[k + 1], particles[k + 2]);
                     const dx = P[0], dy = P[1], dz = P[2], ds = P[3];
-                    pr(c[3], c[4], c[5]);
-                    const depth = clamp((dz + 1.4) / 2.8), a = (.2 + .8 * depth) * lum * c[6];
+                    pr(particles[k + 3], particles[k + 4], particles[k + 5]);
+                    const depth = clamp((dz + 1.4) / 2.8), a = .2 + .8 * depth;
                     ctx.strokeStyle = 'rgba(255,255,255,' + (a * .32).toFixed(3) + ')';
                     ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(dx, dy); ctx.stroke();
                     ctx.globalAlpha = a;
-                    ctx.beginPath(); ctx.arc(dx, dy, (.8 + 1.1 * depth) * ds * c[7], 0, TAU); ctx.fill();
+                    ctx.beginPath(); ctx.arc(dx, dy, (.8 + 1.1 * depth) * ds, 0, TAU); ctx.fill();
                     ctx.globalAlpha = 1;
                 }
             }
 
-            function step(dt) {
-                t += dt;
-                const e = Math.min(1, dt * 3.5);
-                sun += (sunT - sun) * e;
-                const tt = PHASES[phase].tint;
-                for (let k = 0; k < 3; k++) tint[k] += (tt[k] - tint[k]) * e;
-                if (m < 1) m = Math.min(1, m + dt / 1.3);
-                px += (pxT - px) * Math.min(1, dt * 3); py += (pyT - py) * Math.min(1, dt * 3);
-                if (auto && !hover) { idle += dt; if (idle > 6) go((scene + 1) % 4, true); }
-            }
-
-            function loop(now) {
-                raf = 0;
-                step(Math.min((now - (last || now)) / 1000, .05)); last = now;
-                draw();
-                if (running && !reduce) raf = requestAnimationFrame(loop); else last = 0;
-            }
-
-            const tabs = sec.querySelectorAll('.sc-stat');
-            function go(n, byAuto) {
-                if (!byAuto) auto = false;
-                idle = 0;
-                if (n === scene) return;
-                from = scene; scene = n; m = reduce ? 1 : 0;
-                tabs.forEach((b, i) => { b.classList.toggle('is-active', i === n); b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
-                if (reduce) draw();
-            }
-            tabs.forEach(b => b.addEventListener('click', () => go(+b.dataset.scene)));
-
-            const timeBtn = document.getElementById('sc-time'), timeIcon = document.getElementById('sc-time-icon'), timeLabel = document.getElementById('sc-time-label');
-            timeBtn.addEventListener('click', () => {
-                phase = ORDER[(ORDER.indexOf(phase) + 1) % ORDER.length];
-                const P = PHASES[phase];
-                sunT = P.sun;
-                sec.querySelectorAll('.sc-bg').forEach(b => b.classList.remove('is-on'));
-                sec.querySelector(P.bg).classList.add('is-on');
-                timeIcon.className = 'fa-solid ' + P.icon + ' text-amber-300';
-                timeLabel.textContent = P.label;
-                timeBtn.setAttribute('aria-label', 'Time of day: ' + P.label + '. Press to change.');
-                if (reduce) { sun = sunT; tint = P.tint.slice(); draw(); }
-            });
-
-            sec.addEventListener('pointermove', e => {
-                if (e.pointerType !== 'mouse') return;
-                const r = sec.getBoundingClientRect();
-                pxT = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-                pyT = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-            });
-            const grp = sec.querySelector('.sc-stats');
-            grp.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-            grp.addEventListener('pointerleave', () => { hover = false; });
-            grp.addEventListener('focusin', () => { hover = true; });
-            grp.addEventListener('focusout', () => { hover = false; });
-
             if ('ResizeObserver' in window) new ResizeObserver(resize).observe(cv); else window.addEventListener('resize', resize);
             resize();
-
-            new IntersectionObserver(([e]) => {
-                running = e.isIntersecting;
-                if (running && !raf && !reduce) { last = 0; raf = requestAnimationFrame(loop); }
-            }, { threshold: 0.1 }).observe(sec);
         })();
 
         // Counter Animation using IntersectionObserver
