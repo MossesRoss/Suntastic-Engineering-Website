@@ -506,9 +506,10 @@
                                 <span id="out-saving-sub" class="result-value min-w-0 break-words text-xs text-slate-500 mt-1 block tabular-nums"></span>
                             </div>
                             <div class="min-w-0 lg:border-l lg:border-pink-100 lg:pl-8">
-                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block">Solar generation</span>
+                                <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block">Typical solar generation</span>
                                 <span id="out-gen" class="result-value min-w-0 break-words leading-tight text-xl sm:text-2xl lg:text-3xl font-semibold text-indigo-950 mt-2 block tabular-nums">—</span>
                                 <span id="out-gen-sub" class="result-value min-w-0 break-words text-xs text-slate-500 mt-1 block tabular-nums"></span>
+                                <span id="out-gen-model-note" class="result-value min-w-0 break-words text-[11px] text-slate-400 mt-1 block tabular-nums"></span>
                             </div>
                             <div class="min-w-0 lg:border-l lg:border-pink-100 lg:pl-8">
                                 <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block">Roof area needed</span>
@@ -589,8 +590,10 @@
                                 <li><strong class="text-indigo-950">Net metering:</strong> you pay for imported minus exported units.
                                     Surplus units are given no value, so oversizing adds cost without adding savings. A network charge
                                     on Tamil Nadu generation (about ₹0.32 per unit generated) is deducted.</li>
-                                <li><strong class="text-indigo-950">Solar yield:</strong> 1,350 to 1,450 units per kW per year depending
-                                    on region, after soiling, temperature and inverter losses, with 0.5% yearly degradation.</li>
+                                <li><strong class="text-indigo-950">Solar yield:</strong> typical rooftop generation is about 3 to 5 units per kW per day
+                                    (roughly 90 to 150 per month or 1,095 to 1,825 per year), depending on location, season, orientation, shade and system losses.
+                                    Financial estimates use a regional first-year average of 1,430 units per kW in Tamil Nadu or 1,350 in Kerala,
+                                    then allow for 0.5% yearly degradation.</li>
                                 <li><strong class="text-indigo-950">Subsidy:</strong> Home estimates include indicative residential support. PM Surya Ghar pays ₹30,000 per kW for the first 2
                                     kW and ₹18,000 for the 3rd kW, capped at ₹78,000. The Tamil Nadu top-up is ₹5,000, ₹10,000 or
                                     ₹22,000 for systems up to 1 kW, up to 2 kW, and 3 kW and above, for residential portal registrations
@@ -1216,9 +1219,14 @@
                 setMoneyText('out-bill-after-sub', ctx.billNow * ctx.periodMonths, 'from ', periodSuffix);
                 setMoneyText('out-saving', sel.monthlySaving * ctx.periodMonths, '', periodSuffix);
                 setMoneyText('out-saving-sub', sel.monthlySaving * 12, '', ' a year, before running costs');
-                setText('out-gen', compactQuantity(sel.genM1 * ctx.periodMonths)
+                const dailyGenerationMin = sel.kw * 3;
+                const dailyGenerationMax = sel.kw * 5;
+                setText('out-gen', compactQuantity(dailyGenerationMin) + '–' + compactQuantity(dailyGenerationMax) + ' units / day');
+                setText('out-gen-sub', compactQuantity(dailyGenerationMin * 30) + '–' + compactQuantity(dailyGenerationMax * 30)
+                    + ' units / month · ' + compactQuantity(dailyGenerationMin * 60) + '–' + compactQuantity(dailyGenerationMax * 60)
+                    + ' units / 2 mo · ' + compactQuantity(dailyGenerationMin * 365) + '–' + compactQuantity(dailyGenerationMax * 365) + ' units / year');
+                setText('out-gen-model-note', 'Savings estimate uses regional yield: ' + compactQuantity(sel.genM1 * ctx.periodMonths)
                     + ' units / ' + (ctx.periodMonths === 2 ? '2 mo' : 'mo'));
-                setText('out-gen-sub', compactQuantity(sel.yearlyGen1) + ' units a year');
                 setText('out-area', compactQuantity(sel.kw * CFG.roofSqftPerKw[0]) + '–' + compactQuantity(sel.kw * CFG.roofSqftPerKw[1]) + ' sq.ft');
                 if (state.profile === 'residential') setMoneyText('out-subsidy', sel.central + sel.state);
                 else setText('out-subsidy', 'Not included');
