@@ -165,15 +165,28 @@
             outline-offset: 2px;
         }
 
-        /* Static performance section background */
-        .sc-bg { position: absolute; inset: 0; }
+        /* Sun-Cycle Showpiece Section: Rich Magenta-Solar-Prism Skies */
+        .sc-bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+        .sc-bg.is-on { opacity: 1; }
+        .sc-dawn { background: linear-gradient(165deg, #2E1065 0%, #A21CAF 42%, #F43F5E 75%, #F59E0B 105%); }
         .sc-noon { background: linear-gradient(155deg, #0C4A6E 0%, #2563EB 34%, #C026D3 74%, #F97316 115%); }
+        .sc-dusk { background: linear-gradient(165deg, #3B0764 0%, #BE185D 44%, #EC4899 72%, #F97316 105%); }
+        .sc-night { background: linear-gradient(165deg, #0B061E 0%, #1E1B4B 52%, #581C87 100%); }
 
-        /* Static performance highlights */
+        /* Stat tabs: the active one is boxed with luminous magenta-gold glow */
         .sc-stat {
             padding: 1.1rem .75rem; border-radius: .9rem; text-align: center;
             border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .78);
             background: rgba(255, 255, 255, .04);
+            transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s;
+        }
+        .sc-stat:hover { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(244, 114, 182, .55); }
+        .sc-stat:focus-visible { outline: 2px solid #F472B6; outline-offset: 2px; }
+        .sc-stat.is-active {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(236, 72, 153, .28), rgba(245, 158, 11, .22));
+            border-color: rgba(251, 191, 36, .85);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, .22), 0 12px 28px -10px rgba(236, 72, 153, .45);
         }
 
         /* Optical Normalization for Client & Empanelment Cards */
@@ -752,10 +765,6 @@
 
             /* Hall of Fame panel: 420x404 -> 525x505, grows up/right from its bottom-left corner */
             #hof-panel { transform: scale(1.25); transform-origin: left bottom; }
-
-            /* Active Projects slides */
-            .project-slide, .project-slide-peek-clone { height: 400px !important; width: calc(50% - 15px) !important; }
-
             /* Sun-cycle canvas */
             #sun-canvas { height: 575px !important; }
 
@@ -843,7 +852,7 @@
 
                 <a href="residential.html" class="hover:text-pink-600 transition whitespace-nowrap">Residential Rooftop</a>
                 <a href="calculator.html" class="hover:text-pink-600 transition whitespace-nowrap">Solar Calculator</a>
-                <a href="#projects" class="hover:text-pink-600 transition whitespace-nowrap">Projects</a>
+                <a href="projects.html" class="hover:text-pink-600 transition whitespace-nowrap">Projects</a>
                 <a href="case-studies/" class="hover:text-pink-600 transition whitespace-nowrap">Case Studies</a>
                 <a href="blog.html" class="hover:text-pink-600 transition whitespace-nowrap">Blog</a>
             </nav>
@@ -883,7 +892,7 @@
             </div>
             <a href="residential.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Residential Rooftop</a>
             <a href="calculator.html" class="block text-base font-medium text-indigo-950 hover:text-violet-600">Solar Calculator</a>
-            <a href="#projects" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Projects</a>
+            <a href="projects.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Projects</a>
             <a href="case-studies/" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Case Studies</a>
             <a href="blog.html" class="block text-base font-medium text-indigo-950 hover:text-violet-600">Blog</a>
             <div class="pt-4 border-t border-pink-100 flex flex-col gap-3">
@@ -1097,253 +1106,40 @@
         </div>
     </section>
 
-    <!-- 3. STATIC PERFORMANCE HIGHLIGHTS -->
+    <!-- 3. SUN-CYCLE SHOWPIECE: four stats act as tabs, each morphs the canvas into its own scene -->
     <section id="sun-cycle" class="relative overflow-hidden text-white bg-[#1E103C]">
-        <div class="sc-bg sc-noon" aria-hidden="true"></div>
+        <div class="sc-bg sc-dawn" aria-hidden="true"></div>
+        <div class="sc-bg sc-noon is-on" aria-hidden="true"></div>
+        <div class="sc-bg sc-dusk" aria-hidden="true"></div>
+        <div class="sc-bg sc-night" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 mb-3">Performance</p>
             <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight max-w-2xl">Built around the sun. Engineered
                 for every hour of it.</h2>
 
-            <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="Highlights">
-                <div class="sc-stat">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">25,000+</span>
+            <div class="sc-stats mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="Highlights">
+                <button type="button" class="sc-stat" data-scene="0" aria-pressed="false">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums"><span class="counter" data-target="25000">0</span>+</span>
                     <span class="mt-1 block text-sm">installations completed</span>
-                </div>
-                <div class="sc-stat">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">25 yrs</span>
+                </button>
+                <button type="button" class="sc-stat is-active" data-scene="1" aria-pressed="true">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums"><span class="counter" data-target="25">0</span> yrs</span>
                     <span class="mt-1 block text-sm">performance warranty</span>
-                </div>
-                <div class="sc-stat">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">₹1,00,000</span>
+                </button>
+                <button type="button" class="sc-stat" data-scene="2" aria-pressed="false">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">₹<span class="counter" data-target="100000">0</span></span>
                     <span class="mt-1 block text-sm">maximum subsidy</span>
-                </div>
-                <div class="sc-stat">
-                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums">4.9★</span>
+                </button>
+                <button type="button" class="sc-stat" data-scene="3" aria-pressed="false">
+                    <span class="block text-3xl sm:text-4xl font-semibold tabular-nums"><span class="counter" data-target="4.9" data-decimals="1">0.0</span>★</span>
                     <span class="mt-1 block text-sm">Google rating</span>
-                </div>
+                </button>
             </div>
 
             <div class="relative mt-6">
                 <canvas id="sun-canvas" class="w-full h-[300px] sm:h-[460px]" aria-hidden="true"></canvas>
             </div>
-        </div>
-    </section>
-
-    <!-- 4. ACTIVE PROJECTS: Asymmetric Peek Track + Clean Bottom Telemetry Bar (5 Active Projects) -->
-    <section id="projects" class="py-14 lg:py-16 bg-gradient-to-br from-rose-50/75 via-amber-50/45 to-violet-50/75 border-y border-pink-100 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-
-            <!-- Editorial Header + Controls -->
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <div class="max-w-2xl">
-                    <div class="inline-flex items-center gap-2 mb-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-pulse"></span>
-                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pink-600">
-                            Active Projects
-                        </p>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-indigo-950">
-                        Precision-engineered solar installations across South India.
-                    </h2>
-                </div>
-
-                <!-- Slide Counter & Navigation Arrows -->
-                <div class="flex items-center gap-3 self-start sm:self-auto">
-                    <span id="project-counter"
-                        class="text-xs font-semibold tracking-widest text-pink-500 mr-1 tabular-nums">
-                        01 / 05
-                    </span>
-                    <button type="button" id="project-prev" aria-label="Previous project"
-                        class="w-9 h-9 rounded-full border border-pink-200 bg-white hover:border-pink-600 hover:bg-pink-50 text-indigo-900 hover:text-pink-600 flex items-center justify-center transition shadow-sm">
-                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                    </button>
-                    <button type="button" id="project-next" aria-label="Next project"
-                        class="w-9 h-9 rounded-full border border-pink-200 bg-white hover:border-pink-600 hover:bg-pink-50 text-indigo-900 hover:text-pink-600 flex items-center justify-center transition shadow-sm">
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Strict 2-Image Viewport Inside max-w-7xl -->
-            <div id="active-projects-slider" class="relative">
-                <div class="overflow-hidden rounded-2xl">
-                    <div id="active-projects-track"
-                        class="flex items-stretch gap-6 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform">
-
-                        <!-- Project Slide 1: DIU 7.47 Megawatt -->
-                        <div data-slide-idx="0"
-                            class="project-slide w-full sm:w-[calc(50%-12px)] shrink-0 h-[240px] sm:h-[290px] lg:h-[320px] relative rounded-2xl overflow-hidden bg-indigo-950 border border-pink-200/70 shadow-md shadow-pink-950/5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer group">
-                            <img src="images/Diu/diu.png" data-smart-fit="true"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85';"
-                                alt="DIU 7.47 Megawatt Solar Power Project"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                            <div
-                                class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-indigo-950/45 via-transparent to-transparent">
-                            </div>
-                            <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-indigo-950/75 backdrop-blur-md text-white text-xs font-semibold tracking-wide border border-white/15">
-                                    Utility Solar • Diu
-                                </span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 text-white text-xs font-bold tracking-wide shadow-sm">
-                                    7.47 Megawatt
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Project Slide 2: BESS 10 MWh (2x5 MWh) at Malala, Diu -->
-                        <div data-slide-idx="1"
-                            class="project-slide w-full sm:w-[calc(50%-12px)] shrink-0 h-[240px] sm:h-[290px] lg:h-[320px] relative rounded-2xl overflow-hidden bg-indigo-950 border border-violet-200/70 shadow-md shadow-violet-950/5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-60 scale-[0.97] cursor-pointer group">
-                            <img src="images/Solutions/bess.png" data-smart-fit="true"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=1600&q=85';"
-                                alt="BESS 10 MWh (2x5 MWh) at Malala, Diu"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                            <div
-                                class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-indigo-950/45 via-transparent to-transparent">
-                            </div>
-                            <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-indigo-950/75 backdrop-blur-md text-white text-xs font-semibold tracking-wide border border-white/15">
-                                    BESS • Malala, Diu
-                                </span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-gradient-to-r from-fuchsia-600 to-violet-600 text-white text-xs font-bold tracking-wide shadow-sm">
-                                    10 MWh (2x5 MWh)
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Project Slide 3: SCADA Installation -->
-                        <div data-slide-idx="2"
-                            class="project-slide w-full sm:w-[calc(50%-12px)] shrink-0 h-[240px] sm:h-[290px] lg:h-[320px] relative rounded-2xl overflow-hidden bg-indigo-950 border border-teal-200/70 shadow-md shadow-teal-950/5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-60 scale-[0.97] cursor-pointer group">
-                            <img src="images/Active Projects/scada.png" data-smart-fit="true"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=85';"
-                                alt="SCADA Installation"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                            <div
-                                class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-indigo-950/45 via-transparent to-transparent">
-                            </div>
-                            <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-indigo-950/75 backdrop-blur-md text-white text-xs font-semibold tracking-wide border border-white/15">
-                                    Grid Automation
-                                </span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-gradient-to-r from-teal-500 to-cyan-600 text-white text-xs font-bold tracking-wide shadow-sm">
-                                    SCADA Installation
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Project Slide 4: 2x20 MVA, 66/11 kV GIS at Kilwani, Silvassa, Daman -->
-                        <div data-slide-idx="3"
-                            class="project-slide w-full sm:w-[calc(50%-12px)] shrink-0 h-[240px] sm:h-[290px] lg:h-[320px] relative rounded-2xl overflow-hidden bg-indigo-950 border border-sky-200/70 shadow-md shadow-sky-950/5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-60 scale-[0.97] cursor-pointer group">
-                            <img src="images/Solutions/substation.png" data-smart-fit="true"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=85';"
-                                alt="2x20 MVA, 66/11 kV GIS at Kilwani, Silvassa, Daman"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                            <div
-                                class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-indigo-950/45 via-transparent to-transparent">
-                            </div>
-                            <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-indigo-950/75 backdrop-blur-md text-white text-xs font-semibold tracking-wide border border-white/15">
-                                    GIS Substation • Silvassa, Daman
-                                </span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-bold tracking-wide shadow-sm">
-                                    2x20 MVA • 66/11 kV GIS
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Project Slide 5: 10 Megawatt at Perambalur & Aruppukkottai -->
-                        <div data-slide-idx="4"
-                            class="project-slide w-full sm:w-[calc(50%-12px)] shrink-0 h-[240px] sm:h-[290px] lg:h-[320px] relative rounded-2xl overflow-hidden bg-indigo-950 border border-amber-200/70 shadow-md shadow-amber-950/5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-60 scale-[0.97] cursor-pointer group">
-                            <img src="images/peramalur.png" data-smart-fit="true"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1600&q=85';"
-                                alt="10 Megawatt Solar Power Project at Perambalur and Aruppukkottai"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                            <div
-                                class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-indigo-950/45 via-transparent to-transparent">
-                            </div>
-                            <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-indigo-950/75 backdrop-blur-md text-white text-xs font-semibold tracking-wide border border-white/15">
-                                    Perambalur &amp; Aruppukkottai, TN
-                                </span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold tracking-wide shadow-sm">
-                                    10 Megawatt
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Trailing Peek Clone of Slide 1 -->
-                        <div data-slide-idx="0" aria-hidden="true"
-                            class="project-slide-peek-clone w-full sm:w-[calc(50%-12px)] shrink-0 h-[240px] sm:h-[290px] lg:h-[320px] relative rounded-2xl overflow-hidden bg-indigo-950 border border-pink-200/70 shadow-md shadow-pink-950/5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-60 scale-[0.97] cursor-pointer group">
-                            <img src="images/Diu/diu.png" data-smart-fit="true"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=85';"
-                                alt="DIU 7.47 Megawatt Solar Power Project"
-                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
-                            <div
-                                class="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-indigo-950/45 via-transparent to-transparent">
-                            </div>
-                            <div class="absolute top-4 left-4 z-20 flex flex-wrap items-center gap-2">
-                                <span
-                                    class="px-3 py-1 rounded-full bg-indigo-950/75 backdrop-blur-md text-white text-xs font-semibold tracking-wide border border-white/15">
-                                    Utility Solar • Diu
-                                </span>
-                                <span
-                                    class="px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 text-white text-xs font-bold tracking-wide shadow-sm">
-                                    7.47 Megawatt
-                                </span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Clean Bottom Telemetry Bar (Outside the Image) -->
-                <div
-                    class="mt-6 pt-5 border-t border-pink-200/70 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div id="project-meta-box"
-                        class="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-4xl">
-                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span id="project-badge"
-                                class="text-xs font-semibold uppercase tracking-wider text-pink-600">
-                                Utility Solar EPC • Diu (7.47 MW)
-                            </span>
-                            <span class="text-pink-300 hidden sm:inline">•</span>
-                            <h3 id="project-title" class="text-base sm:text-lg font-semibold text-indigo-950">
-                                DIU 7.47 Megawatt Solar Power Project
-                            </h3>
-                        </div>
-                        <p id="project-tagline" class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Utility-scale 7.47 MW solar power installation engineered and commissioned to deliver clean, grid-synchronized renewable energy in Diu.
-                        </p>
-                    </div>
-
-                    <!-- 5-Bar Progress Indicator -->
-                    <div class="flex items-center gap-2 shrink-0 self-start lg:self-center" role="tablist"
-                        aria-label="Active project slides">
-                        <button type="button" data-proj="0" aria-label="Project 1"
-                            class="project-dot h-1.5 w-8 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 transition-all duration-300"></button>
-                        <button type="button" data-proj="1" aria-label="Project 2"
-                            class="project-dot h-1.5 w-2.5 rounded-full bg-pink-200 hover:bg-pink-300 transition-all duration-300"></button>
-                        <button type="button" data-proj="2" aria-label="Project 3"
-                            class="project-dot h-1.5 w-2.5 rounded-full bg-pink-200 hover:bg-pink-300 transition-all duration-300"></button>
-                        <button type="button" data-proj="3" aria-label="Project 4"
-                            class="project-dot h-1.5 w-2.5 rounded-full bg-pink-200 hover:bg-pink-300 transition-all duration-300"></button>
-                        <button type="button" data-proj="4" aria-label="Project 5"
-                            class="project-dot h-1.5 w-2.5 rounded-full bg-pink-200 hover:bg-pink-300 transition-all duration-300"></button>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </section>
 
@@ -1393,6 +1189,53 @@
             <div id="empanelment-scroller" class="overflow-x-auto py-3 no-scrollbar cursor-grab select-none" tabindex="0"
                 role="region" aria-label="Empanelments and government agencies, scrollable">
                 <div id="empanelment-marquee-track" class="client-marquee-track gap-5 px-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="customer-reviews" class="border-b border-pink-100 bg-gradient-to-br from-rose-50/60 via-white to-violet-50/60 py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="mb-8 max-w-2xl">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-pink-600">Customer stories</p>
+                <h2 class="mt-2 text-3xl font-semibold tracking-tight text-indigo-950">Reviews, in their own words.</h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">
+                    Watch customer video reviews. Add MP4 files to <code>videos/reviews/</code> using the filenames below.
+                </p>
+            </div>
+            <div class="grid gap-5 md:grid-cols-3">
+                <article class="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
+                    <video data-review-video class="hidden aspect-video w-full bg-indigo-950" controls preload="metadata" playsinline aria-label="Customer video review 1">
+                        <source src="videos/reviews/review-01.mp4" type="video/mp4" />
+                    </video>
+                    <div data-review-placeholder class="flex aspect-video flex-col items-center justify-center bg-indigo-950 px-5 text-center text-white">
+                        <i class="fa-solid fa-circle-play mb-3 text-3xl text-pink-300" aria-hidden="true"></i>
+                        <p class="text-sm font-semibold">Add the first customer review</p>
+                        <code class="mt-2 text-xs text-indigo-200">videos/reviews/review-01.mp4</code>
+                    </div>
+                    <h3 class="p-4 text-sm font-semibold">Customer review 01</h3>
+                </article>
+                <article class="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
+                    <video data-review-video class="hidden aspect-video w-full bg-indigo-950" controls preload="metadata" playsinline aria-label="Customer video review 2">
+                        <source src="videos/reviews/review-02.mp4" type="video/mp4" />
+                    </video>
+                    <div data-review-placeholder class="flex aspect-video flex-col items-center justify-center bg-indigo-950 px-5 text-center text-white">
+                        <i class="fa-solid fa-circle-play mb-3 text-3xl text-pink-300" aria-hidden="true"></i>
+                        <p class="text-sm font-semibold">Add another customer review</p>
+                        <code class="mt-2 text-xs text-indigo-200">videos/reviews/review-02.mp4</code>
+                    </div>
+                    <h3 class="p-4 text-sm font-semibold">Customer review 02</h3>
+                </article>
+                <article class="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
+                    <video data-review-video class="hidden aspect-video w-full bg-indigo-950" controls preload="metadata" playsinline aria-label="Customer video review 3">
+                        <source src="videos/reviews/review-03.mp4" type="video/mp4" />
+                    </video>
+                    <div data-review-placeholder class="flex aspect-video flex-col items-center justify-center bg-indigo-950 px-5 text-center text-white">
+                        <i class="fa-solid fa-circle-play mb-3 text-3xl text-pink-300" aria-hidden="true"></i>
+                        <p class="text-sm font-semibold">Add another customer review</p>
+                        <code class="mt-2 text-xs text-indigo-200">videos/reviews/review-03.mp4</code>
+                    </div>
+                    <h3 class="p-4 text-sm font-semibold">Customer review 03</h3>
+                </article>
             </div>
         </div>
     </section>
@@ -2066,7 +1909,7 @@
                                 Industrial EPC</a></li>
                         <li><a href="on-grid-hybrid.html" class="hover:text-teal-300 transition">On-Grid & Hybrid
                                 Systems</a></li>
-                        <li><a href="#projects" class="hover:text-pink-300 transition">Projects</a></li>
+                        <li><a href="projects.html" class="hover:text-pink-300 transition">Projects</a></li>
                         <li><a href="case-studies/" class="hover:text-pink-300 transition">Case Studies</a></li>
                         <li><a href="career.html" class="hover:text-pink-300 transition">Career</a></li>
                     </ul>
@@ -2655,157 +2498,6 @@
             startAutoScroll();
         })();
 
-        // Active Projects Asymmetric Peek Track Auto-Slider (5 Active Projects)
-        (function () {
-            const sliderContainer = document.getElementById('active-projects-slider');
-            const track = document.getElementById('active-projects-track');
-            const slides = document.querySelectorAll('.project-slide');
-            const peekClone = document.querySelector('.project-slide-peek-clone');
-            const dots = document.querySelectorAll('.project-dot');
-            const metaBox = document.getElementById('project-meta-box');
-            const badgeEl = document.getElementById('project-badge');
-            const titleEl = document.getElementById('project-title');
-            const taglineEl = document.getElementById('project-tagline');
-            const counterEl = document.getElementById('project-counter');
-            const prevBtn = document.getElementById('project-prev');
-            const nextBtn = document.getElementById('project-next');
-
-            if (!slides.length || !track) return;
-
-            const projectsData = [
-                {
-                    badge: 'Utility Solar EPC • Diu (7.47 MW)',
-                    title: 'DIU 7.47 Megawatt Solar Power Project',
-                    tagline: 'Utility-scale 7.47 MW solar power installation engineered and commissioned to deliver clean, grid-synchronized renewable energy in Diu.'
-                },
-                {
-                    badge: 'BESS EPC • Malala, Diu (10 MWh)',
-                    title: 'BESS 10 MWh (2x5 MWh) — Malala, Diu',
-                    tagline: 'Supply, Installation, Testing, and Commissioning of 2x5 MWh BESS at Malala, Diu for reliable grid stabilization and energy storage.'
-                },
-                {
-                    badge: 'Grid Automation & Telemetry',
-                    title: 'SCADA Installation',
-                    tagline: 'Turnkey Supervisory Control and Data Acquisition (SCADA) deployment providing centralized real-time plant telemetry, diagnostics, and automated grid control.'
-                },
-                {
-                    badge: 'GIS Substation • Kilwani, Silvassa, Daman',
-                    title: '2x20 MVA, 66/11 kV GIS at Kilwani, Silvassa, Daman',
-                    tagline: 'Turnkey execution of a 2x20 MVA, 66/11 kV Gas Insulated Switchgear (GIS) substation engineered for high-reliability power transformation and evacuation.'
-                },
-                {
-                    badge: 'Megawatt Solar EPC • Aruppukkottai, TN',
-                    title: '10 Megawatt Solar Project at Aruppukkottai',
-                    tagline: 'Large-scale 10 MW solar power plant in Aruppukkottai, Tamil Nadu, delivering high-yield clean energy with full HT grid integration.'
-                }
-            ];
-
-            let currentProj = 0;
-            let projTimer = null;
-
-            function updateTrackPosition() {
-                const activeSlide = slides[currentProj];
-                if (activeSlide) {
-                    track.style.transform = `translateX(-${activeSlide.offsetLeft}px)`;
-                }
-            }
-
-            function showProject(index, direction = 1) {
-                currentProj = (index + slides.length) % slides.length;
-
-                updateTrackPosition();
-
-                slides.forEach((slide, i) => {
-                    const isActive = i === currentProj;
-                    slide.classList.toggle('opacity-100', isActive);
-                    slide.classList.toggle('scale-100', isActive);
-                    slide.classList.toggle('opacity-60', !isActive);
-                    slide.classList.toggle('scale-[0.97]', !isActive);
-                });
-
-                dots.forEach((dot, i) => {
-                    if (i === currentProj) {
-                        dot.className = 'project-dot h-1.5 w-8 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 transition-all duration-300';
-                    } else {
-                        dot.className = 'project-dot h-1.5 w-2.5 rounded-full bg-pink-200 hover:bg-pink-300 transition-all duration-300';
-                    }
-                });
-
-                const item = projectsData[currentProj];
-                if (metaBox) {
-                    metaBox.style.opacity = '0';
-                    metaBox.style.transform = `translateX(${direction > 0 ? '14px' : '-14px'})`;
-                    setTimeout(() => {
-                        if (badgeEl) badgeEl.textContent = item.badge;
-                        if (titleEl) titleEl.textContent = item.title;
-                        if (taglineEl) taglineEl.textContent = item.tagline;
-                        if (counterEl) counterEl.textContent = `0${currentProj + 1} / 0${slides.length}`;
-                        metaBox.style.opacity = '1';
-                        metaBox.style.transform = 'translateX(0)';
-                    }, 180);
-                }
-            }
-
-            function startProjAuto() {
-                stopProjAuto();
-                projTimer = setInterval(() => {
-                    showProject(currentProj + 1, 1);
-                }, 4500);
-            }
-
-            function stopProjAuto() {
-                if (projTimer) clearInterval(projTimer);
-            }
-
-            if (prevBtn) {
-                prevBtn.addEventListener('click', () => {
-                    showProject(currentProj - 1, -1);
-                    startProjAuto();
-                });
-            }
-
-            if (nextBtn) {
-                nextBtn.addEventListener('click', () => {
-                    showProject(currentProj + 1, 1);
-                    startProjAuto();
-                });
-            }
-
-            slides.forEach((slide, idx) => {
-                slide.addEventListener('click', () => {
-                    if (idx !== currentProj) {
-                        showProject(idx, idx > currentProj ? 1 : -1);
-                        startProjAuto();
-                    }
-                });
-            });
-
-            if (peekClone) {
-                peekClone.addEventListener('click', () => {
-                    showProject(0, 1);
-                    startProjAuto();
-                });
-            }
-
-            dots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const targetIdx = Number(dot.dataset.proj);
-                    const dir = targetIdx >= currentProj ? 1 : -1;
-                    showProject(targetIdx, dir);
-                    startProjAuto();
-                });
-            });
-
-            window.addEventListener('resize', updateTrackPosition);
-
-            if (sliderContainer) {
-                sliderContainer.addEventListener('mouseenter', stopProjAuto);
-                sliderContainer.addEventListener('mouseleave', startProjAuto);
-            }
-
-            startProjAuto();
-        })();
-
         // Set Property Type Helper
         function setConsultationType(type) {
             const radios = document.querySelectorAll('input[name="looking-for"]');
@@ -2857,62 +2549,138 @@
             setTimeout(() => { btn.textContent = 'Request Custom Proposal'; form.reset(); }, 2500);
         }
 
-        // Draw a fixed particle scene for the performance section.
+        // Morph the performance graphic between the four highlight scenes.
         (function () {
+            const sec = document.getElementById('sun-cycle');
             const cv = document.getElementById('sun-canvas');
-            if (!cv) return;
+            if (!sec || !cv) return;
             const ctx = cv.getContext('2d');
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const N = 318, TAU = Math.PI * 2, GA = Math.PI * (3 - Math.sqrt(5)), D = 3.5;
             const clamp = x => Math.max(0, Math.min(1, x));
-            const particles = new Float32Array(N * 8), point = new Float32Array(8);
-            for (let i = 0; i < N; i++) {
-                const column = Math.floor(i / 3), u = column / 105;
-                const x = (u - .5) * 3.2, z = Math.sin(u * TAU * .9) * .55 + (i % 3 - 1) * .14;
-                const bell = Math.exp(-Math.pow((u - .5) / .24, 2)), h = (bell + .06 + .03 * Math.sin(u * 18)) * .8;
-                point[0] = x; point[1] = -.4 + h; point[2] = z;
-                point[3] = x; point[4] = -.4; point[5] = z;
-                point[6] = 1; point[7] = 1;
-                particles.set(point, i * 8);
-            }
+            const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-            let W = 0, H = 0;
+            const S = [
+                (i, t, o) => {
+                    const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * GA, x = r * Math.cos(a), z = r * Math.sin(a);
+                    o[0] = x; o[1] = y; o[2] = z; o[3] = x * .9; o[4] = y * .9; o[5] = z * .9; o[6] = 1; o[7] = i % 9 ? 1 : 1.7;
+                },
+                (i, t, o) => {
+                    const c = Math.floor(i / 3), u = c / 105, x = (u - .5) * 3.2, z = Math.sin(u * TAU * .9 + t * .5) * .55 + (i % 3 - 1) * .14;
+                    const bell = Math.exp(-Math.pow((u - .5) / .24, 2)), h = (bell + .06 + .03 * Math.sin(u * 18 + t * 2)) * .8;
+                    o[0] = x; o[1] = -.4 + h; o[2] = z; o[3] = x; o[4] = -.4; o[5] = z; o[6] = 1; o[7] = 1;
+                },
+                (i, t, o) => {
+                    const y = (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * GA, d = 1.15 + .08 * Math.sin(t * 1.5 + i * .7);
+                    const x = r * Math.cos(a), z = r * Math.sin(a);
+                    o[0] = x * d; o[1] = y * d - .55; o[2] = z * d; o[3] = x * .1; o[4] = y * .1 - .55; o[5] = z * .1; o[6] = 1; o[7] = i % 7 ? 1 : 1.5;
+                },
+                (i, t, o) => {
+                    const q = i / N, r = Math.sqrt(q) * 1.25, a = i * GA, x = r * Math.cos(a), z = r * Math.sin(a);
+                    const h = .08 + .55 * Math.pow(1 - q, 1.6) * (.6 + .4 * Math.sin(t * 1.2 + r * 5));
+                    o[0] = x; o[1] = -.4 + h; o[2] = z; o[3] = x; o[4] = -.4; o[5] = z; o[6] = q > .98 ? .2 : 1; o[7] = 1;
+                }
+            ];
+            const M = [
+                { z: (W, H) => Math.min(W * .4, H * .4), p: .3, oy: 0, yaw: t => t * .25 },
+                { z: (W, H) => Math.min(W * .22, H * .62), p: .36, oy: .08, yaw: t => Math.sin(t * .25) * .12 },
+                { z: (W, H) => Math.min(W * .4, H * .72), p: .42, oy: .05, yaw: t => t * .07 },
+                { z: (W, H) => Math.min(W * .34, H * .62), p: .75, oy: .05, yaw: t => t * .15 }
+            ];
+
+            const fa = new Float32Array(N * 8), fb = new Float32Array(N * 8), o = new Float32Array(8), c = new Float32Array(8);
+            const fill = (arr, sc, t) => { for (let i = 0; i < N; i++) { S[sc](i, t, o); arr.set(o, i * 8); } };
+
+            let W = 0, H = 0, t = 0, m = 1, scene = 1, from = 1, running = false, raf = 0, last = 0;
+            let auto = !reduce, hover = false, idle = 0, px = 0, py = 0, pxT = 0, pyT = 0;
 
             function resize() {
                 const dpr = window.devicePixelRatio || 1;
                 W = cv.clientWidth; H = cv.clientHeight;
                 cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                draw();
+                if (!running) draw();
             }
 
             function draw() {
                 if (!W || !H) return;
-                const zoom = Math.min(W * .22, H * .62), pitch = .36, oy = .08, yaw = 0;
+                const mixing = m < 1, eg = ease(m);
+                fill(fb, scene, t);
+                if (mixing) fill(fa, from, t);
+                const ma = M[from], mb = M[scene];
+                const zoom = ma.z(W, H) + (mb.z(W, H) - ma.z(W, H)) * eg;
+                const pitch = ma.p + (mb.p - ma.p) * eg + py * .08;
+                const oy = ma.oy + (mb.oy - ma.oy) * eg;
+                const ya = ma.yaw(t), d = (((mb.yaw(t) - ya + Math.PI) % TAU) + TAU) % TAU - Math.PI;
+                const yaw = ya + d * eg + px * .35;
                 const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
                 const cx = W / 2, cyy = H / 2 + oy * H, P = [0, 0, 0, 0];
                 const pr = (x, y, z) => {
                     const x1 = x * cyw - z * syw, z1 = x * syw + z * cyw, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, s = D / (D - z2);
                     P[0] = cx + x1 * s * zoom; P[1] = cyy - y2 * s * zoom; P[2] = z2; P[3] = s;
                 };
+                const lum = 1;
                 ctx.clearRect(0, 0, W, H);
                 ctx.lineWidth = 1;
                 ctx.fillStyle = 'rgb(254,240,138)';
                 for (let i = 0; i < N; i++) {
-                    const k = i * 8;
-                    pr(particles[k], particles[k + 1], particles[k + 2]);
+                    const k = i * 8, w = mixing ? ease(clamp(m * 1.6 - .6 * i / N)) : 1;
+                    for (let j = 0; j < 8; j++) c[j] = mixing ? fa[k + j] + (fb[k + j] - fa[k + j]) * w : fb[k + j];
+                    pr(c[0], c[1], c[2]);
                     const dx = P[0], dy = P[1], dz = P[2], ds = P[3];
-                    pr(particles[k + 3], particles[k + 4], particles[k + 5]);
-                    const depth = clamp((dz + 1.4) / 2.8), a = .2 + .8 * depth;
+                    pr(c[3], c[4], c[5]);
+                    const depth = clamp((dz + 1.4) / 2.8), a = (.2 + .8 * depth) * lum * c[6];
                     ctx.strokeStyle = 'rgba(255,255,255,' + (a * .32).toFixed(3) + ')';
                     ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(dx, dy); ctx.stroke();
                     ctx.globalAlpha = a;
-                    ctx.beginPath(); ctx.arc(dx, dy, (.8 + 1.1 * depth) * ds, 0, TAU); ctx.fill();
+                    ctx.beginPath(); ctx.arc(dx, dy, (.8 + 1.1 * depth) * ds * c[7], 0, TAU); ctx.fill();
                     ctx.globalAlpha = 1;
                 }
             }
 
+            function step(dt) {
+                t += dt;
+                if (m < 1) m = Math.min(1, m + dt / 1.3);
+                px += (pxT - px) * Math.min(1, dt * 3); py += (pyT - py) * Math.min(1, dt * 3);
+                if (auto && !hover) { idle += dt; if (idle > 6) go((scene + 1) % 4, true); }
+            }
+
+            function loop(now) {
+                raf = 0;
+                step(Math.min((now - (last || now)) / 1000, .05)); last = now;
+                draw();
+                if (running && !reduce) raf = requestAnimationFrame(loop); else last = 0;
+            }
+
+            const tabs = sec.querySelectorAll('.sc-stat');
+            function go(n, byAuto) {
+                if (!byAuto) auto = false;
+                idle = 0;
+                if (n === scene) return;
+                from = scene; scene = n; m = reduce ? 1 : 0;
+                tabs.forEach((b, i) => { b.classList.toggle('is-active', i === n); b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
+                if (reduce) draw();
+            }
+            tabs.forEach(b => b.addEventListener('click', () => go(+b.dataset.scene)));
+
+            sec.addEventListener('pointermove', e => {
+                if (e.pointerType !== 'mouse') return;
+                const r = sec.getBoundingClientRect();
+                pxT = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+                pyT = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+            });
+            const grp = sec.querySelector('.sc-stats');
+            grp.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+            grp.addEventListener('pointerleave', () => { hover = false; });
+            grp.addEventListener('focusin', () => { hover = true; });
+            grp.addEventListener('focusout', () => { hover = false; });
+
             if ('ResizeObserver' in window) new ResizeObserver(resize).observe(cv); else window.addEventListener('resize', resize);
             resize();
+            new IntersectionObserver(([e]) => {
+                running = e.isIntersecting;
+                if (running && !raf && !reduce) { last = 0; raf = requestAnimationFrame(loop); }
+            }, { threshold: 0.1 }).observe(sec);
         })();
 
         // Counter Animation using IntersectionObserver
@@ -2959,6 +2727,19 @@
 
         counters.forEach(counter => {
             counterObserver.observe(counter);
+        });
+
+        document.querySelectorAll('[data-review-video]').forEach(video => {
+            const placeholder = video.parentElement.querySelector('[data-review-placeholder]');
+            video.addEventListener('loadedmetadata', () => {
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            });
+            video.addEventListener('error', () => {
+                video.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            });
+            video.load();
         });
     </script>
     <script src="case-studies/case-studies-data.js" defer></script>
