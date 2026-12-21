@@ -107,6 +107,128 @@
             navigation: auto;
         }
 
+        /* Premium full-bleed homepage hero */
+        #home-hero {
+            min-height: 680px;
+            height: calc(100svh - 80px);
+            max-height: 820px;
+        }
+
+        #home-hero #hero-carousel {
+            height: 100%;
+            aspect-ratio: auto;
+            border: 0;
+            border-radius: 0;
+        }
+
+        #home-hero .hero-slide img {
+            object-position: center 58%;
+        }
+
+        .hero-vignette {
+            background:
+                linear-gradient(90deg, rgba(11, 18, 38, 0.92) 0%, rgba(11, 18, 38, 0.74) 38%, rgba(11, 18, 38, 0.18) 68%, rgba(11, 18, 38, 0.28) 100%),
+                linear-gradient(0deg, rgba(11, 18, 38, 0.78) 0%, transparent 48%);
+        }
+
+        .hero-kicker {
+            box-shadow: 0 12px 35px rgba(5, 10, 25, 0.18);
+        }
+
+        .hero-headline {
+            max-width: 760px;
+            text-wrap: balance;
+            text-shadow: 0 4px 32px rgba(4, 8, 24, 0.28);
+        }
+
+        .hero-headline .hero-accent {
+            background: linear-gradient(90deg, #FDBA74 0%, #FB7185 48%, #F0ABFC 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-trust-pill {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+        }
+
+        .hero-caption-shell {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(16px);
+        }
+
+        .hero-scroll-cue {
+            animation: heroCue 2.2s ease-in-out infinite;
+        }
+
+        @keyframes heroCue {
+            0%, 100% { transform: translateY(0); opacity: 0.75; }
+            50% { transform: translateY(7px); opacity: 1; }
+        }
+
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-enter {
+            animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .hero-enter-delay-1 { animation-delay: 0.12s; }
+        .hero-enter-delay-2 { animation-delay: 0.24s; }
+        .hero-enter-delay-3 { animation-delay: 0.36s; }
+
+        @media (max-width: 767px) {
+            #home-hero {
+                min-height: 620px;
+                height: calc(100svh - 72px);
+                max-height: 720px;
+            }
+
+            #home-hero .absolute.inset-0.z-30 {
+                align-items: flex-start;
+                padding-top: 42px;
+            }
+
+            #home-hero .hero-headline {
+                font-size: 44px;
+                line-height: 1;
+            }
+
+            #home-hero .mt-7 {
+                display: none;
+            }
+
+            #hero-caption-desc {
+                display: none;
+            }
+
+            #hero-caption-right {
+                display: none;
+            }
+
+            #home-hero .hero-slide img {
+                object-position: 62% center;
+            }
+
+            .hero-vignette {
+                background:
+                    linear-gradient(180deg, rgba(11, 18, 38, 0.45) 0%, rgba(11, 18, 38, 0.82) 72%, rgba(11, 18, 38, 0.94) 100%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-enter,
+            .hero-scroll-cue,
+            .hero-dot-fill {
+                animation: none !important;
+            }
+        }
+
         /* Tabular Numerals for Zero-Jitter Financial & Telemetry Readouts */
         .tabular-nums {
             font-variant-numeric: tabular-nums;
@@ -801,7 +923,7 @@
             </a>
 
             <!-- Center Navigation: High-Intent Marketing Links -->
-            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+            <nav class="hidden xl:flex items-center gap-8 text-sm font-medium text-slate-700">
                 <a href="about-us.html" class="hover:text-pink-600 transition whitespace-nowrap">About Us</a>
 
                 <!-- Solutions Dropdown (6 Core Solutions — Solid Crisp Surface to Prevent Nested Backdrop-Filter Glitch) -->
@@ -858,7 +980,7 @@
             </nav>
 
             <!-- Right Action: Direct Helpline + Sunset Magenta-Orange CTA -->
-            <div class="hidden md:flex items-center gap-5 shrink-0">
+            <div class="hidden xl:flex items-center gap-5 shrink-0">
                 <a href="tel:+918148133644"
                     class="text-sm font-medium text-indigo-950 hover:text-pink-600 transition whitespace-nowrap flex items-center gap-2 tabular-nums">
                     <i class="fa-solid fa-phone text-xs text-pink-600"></i>
@@ -871,13 +993,13 @@
             </div>
 
             <!-- Mobile Menu Trigger -->
-            <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 text-indigo-900 hover:text-pink-600" aria-label="Menu">
+            <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden p-2 text-indigo-900 hover:text-pink-600" aria-label="Menu">
                 <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
 
         <!-- Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-pink-100 px-6 py-6 space-y-4">
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-pink-100 px-6 py-6 space-y-4">
             <a href="about-us.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">About Us</a>
             <div class="space-y-2.5 pt-1 pb-1 border-y border-pink-100/80">
                 <div class="text-xs font-semibold uppercase tracking-wider text-pink-600">Solutions</div>
@@ -906,82 +1028,9 @@
         </div>
     </header>
 
-    <!-- 2. HERO SECTION: Architectural Daylight & Auto-Scrolling Solutions Showcase -->
-    <section class="pt-16 pb-12 lg:pt-24 lg:pb-16 bg-white relative architectural-grid-bg overflow-x-clip">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-
-            <!-- Editorial Header Block (Pinned while the image slides above on scroll, then smoothly masked) -->
-            <div id="hero-pinned-header" class="max-w-3xl sticky top-28 lg:top-36 z-0 will-change-[transform,opacity]">
-                <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-indigo-950 leading-[1.08]">
-                    Your Trusted, Experienced Solar Partner<br />
-                    <span class="bg-gradient-to-r from-orange-500 via-pink-600 to-violet-600 bg-clip-text text-transparent font-medium">Lower Your Power Bills with Solar</span>
-                </h1>
-                <p class="mt-6 text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-                    Suntastic Engineering designs and commissions high-yield solar power systems for homes, industrial
-                    facilities, and government infrastructure across Tamil Nadu and Kerala.
-                </p>
-
-                <!-- Equal-Weight Dual-Audience Actions -->
-                <div class="mt-9 flex flex-wrap items-center gap-4">
-                    <a href="calculator.html"
-                        class="magnetic-btn px-7 py-3.5 rounded-full bg-gradient-to-r from-orange-500 via-pink-600 to-fuchsia-600 hover:from-orange-600 hover:via-pink-700 hover:to-fuchsia-700 text-white text-sm font-semibold transition shadow-lg shadow-pink-500/25">
-                        Calculate Your Savings
-                    </a>
-                    <a href="commercial-industrial.html"
-                        class="magnetic-btn group px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-950 via-purple-900 to-fuchsia-900 hover:from-indigo-900 hover:to-fuchsia-800 text-white text-sm font-semibold transition shadow-md shadow-indigo-950/20 inline-flex items-center gap-2.5">
-                        <span>Explore Commercial &amp; Industrial EPC</span>
-                        <i class="fa-solid fa-arrow-right text-xs text-amber-400 group-hover:translate-x-1 transition-transform"></i>
-                    </a>
-                </div>
-
-                <!-- Compact credential chip (below xl, where the panel does not fit) -->
-                <div class="xl:hidden mt-8 flex flex-wrap gap-2.5">
-                    <span
-                        class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 text-teal-800 px-3.5 py-2 text-xs font-semibold shadow-sm">
-                        <i class="fa-solid fa-solar-panel text-teal-600"></i> 25,000+ Installations
-                    </span>
-                </div>
-
-                <!-- HALL OF FAME PANEL (xl and up): MES 'S' Class & MNRE/TANGEDCO moved under Our Clients -->
-                <div id="hof-panel" role="group" aria-label="Suntastic Engineering achievements"
-                    class="hof-panel hidden xl:block absolute left-full bottom-0 ml-7 w-[420px] h-[404px]">
-                    <div class="hof-grid" aria-hidden="true"></div>
-                    <div class="hof-glow" aria-hidden="true"></div>
-
-                    <div class="hof-head">
-                        <span class="hof-title"><i class="fa-solid fa-award"></i> Proven Performance</span>
-                    </div>
-
-                    <!-- Sun-ring centerpiece -->
-                    <div class="hof-stage">
-                        <div class="hof-radar" aria-hidden="true"></div>
-                        <svg class="hof-ring hof-ring-a" viewBox="0 0 200 200" aria-hidden="true">
-                            <circle cx="100" cy="100" r="94" fill="none" stroke="#F59E0B" stroke-width="1.6"
-                                stroke-dasharray="10 7" stroke-linecap="round" opacity="0.95" />
-                            <circle cx="100" cy="6" r="4.5" fill="#FBBF24" />
-                        </svg>
-                        <svg class="hof-ring hof-ring-b" viewBox="0 0 200 200" aria-hidden="true">
-                            <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(244,114,182,0.55)"
-                                stroke-width="1.3" stroke-dasharray="2 6" stroke-linecap="round" />
-                            <circle cx="18" cy="100" r="3.5" fill="#38BDF8" />
-                        </svg>
-                        <div class="hof-core">
-                            <span class="hof-num"><span class="counter" data-target="25000">0</span>+</span>
-                            <span class="hof-num-label">Installations</span>
-                            <span class="hof-num-sub">Completed</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Slide-Over Curtain Container (Slides up over the hero text on scroll) -->
-            <div id="hero-curtain"
-                class="mt-14 relative z-10 bg-white rounded-t-2xl shadow-[0_-24px_32px_12px_#ffffff] will-change-transform">
-
-                <!-- Auto-Scrolling Solutions Product Showcase (6 Products with Images, Names & Descriptions) -->
-                <div id="hero-carousel"
-                    class="relative rounded-2xl overflow-hidden bg-indigo-950 border border-pink-200/80 aspect-[16/10] sm:aspect-[21/9] shadow-xl shadow-pink-950/10">
+    <!-- 2. HERO SECTION: full-bleed solar showcase -->
+    <section id="home-hero" class="relative overflow-hidden bg-slate-950">
+        <div id="hero-carousel" class="relative overflow-hidden bg-slate-950">
 
                     <!-- Slide 1: Megawatt Scale -->
                     <div class="hero-slide is-active absolute inset-0 transition-opacity duration-700 opacity-100 z-10">
@@ -1031,19 +1080,48 @@
                             class="w-full h-full object-cover object-center" />
                     </div>
 
-                    <!-- Gradient Overlay for High-Contrast Text Readability -->
-                    <div
-                        class="absolute inset-0 bg-gradient-to-t from-[#160B2E]/90 via-[#1E0B38]/35 to-[#160B2E]/20 z-20 pointer-events-none">
+                    <!-- Cinematic readability layers -->
+                    <div class="hero-vignette absolute inset-0 z-20 pointer-events-none"></div>
+                    <div class="absolute inset-0 z-[21] opacity-[0.08] pointer-events-none"
+                        style="background-image: radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+                    <div class="absolute inset-0 z-30 max-w-7xl mx-auto px-6 lg:px-8 flex items-center">
+                        <div class="pt-2 pb-28 md:pb-24 max-w-3xl">
+                            <h1 class="hero-enter hero-headline text-5xl sm:text-6xl lg:text-[78px] font-semibold leading-[0.98] tracking-[-0.055em] text-white">
+                                Power every future.<br />
+                                <span class="hero-accent">Waste less energy.</span>
+                            </h1>
+                            <p class="hero-enter hero-enter-delay-2 mt-6 max-w-2xl text-base sm:text-xl leading-relaxed text-slate-100/90">
+                                High-performance rooftop solar and utility EPC solutions engineered for lower bills,
+                                dependable backup, and 25 years of generation.
+                            </p>
+                            <div class="hero-enter hero-enter-delay-3 mt-8 flex flex-wrap items-center gap-3">
+                                <a href="calculator.html"
+                                    class="magnetic-btn inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 px-7 py-4 text-sm font-bold text-white shadow-[0_18px_45px_-15px_rgba(236,72,153,.75)] transition hover:-translate-y-0.5">
+                                    Calculate your savings
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                                <a href="#consultation"
+                                    class="magnetic-btn rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/18">
+                                    Get a free proposal
+                                </a>
+                            </div>
+                            <div class="mt-7 hidden sm:flex flex-wrap gap-2.5">
+                                <span class="hero-trust-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-white">
+                                    <i class="fa-solid fa-award text-amber-300"></i> 25,000+ installations
+                                </span>
+                                <span class="hero-trust-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-white">
+                                    <i class="fa-solid fa-shield-halved text-pink-300"></i> 25-year performance
+                                </span>
+                                <span class="hero-trust-pill inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-white">
+                                    <i class="fa-solid fa-indian-rupee-sign text-orange-300"></i> Subsidy assistance
+                                </span>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Top Bar: Solution Counter + Quick Prev/Next Controls -->
-                    <div class="absolute top-4 sm:top-5 left-5 sm:left-6 right-5 sm:right-6 z-30 flex items-center justify-between gap-4">
-                        <span id="hero-solution-badge"
-                            class="inline-flex items-center gap-2 bg-indigo-950/65 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-pink-300/30 text-white text-xs font-semibold tracking-wide">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                            Our Solutions &nbsp;•&nbsp; 01 / 06
-                        </span>
-
+                    <div class="absolute top-4 sm:top-5 right-5 sm:right-6 z-30">
                         <div class="flex items-center gap-2">
                             <button type="button" id="hero-prev" aria-label="Previous solution"
                                 class="w-8 h-8 rounded-full bg-indigo-950/60 hover:bg-pink-600/85 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition">
@@ -1060,7 +1138,7 @@
                     <div
                         class="absolute bottom-4 sm:bottom-6 left-5 sm:left-6 right-5 sm:right-6 z-30 flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-white">
                         <a id="hero-solution-copy" href="solutions/megawatt-scale.html"
-                            class="group/hero-link block max-w-2xl bg-indigo-950/55 hover:bg-indigo-950/75 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-4 rounded-xl border border-pink-300/25 hover:border-amber-300/60 transition-all duration-300">
+                            class="hero-caption-shell group/hero-link block max-w-2xl px-4 py-3 sm:px-5 sm:py-4 rounded-xl hover:border-white/35 transition-all duration-300">
                             <div class="flex items-center justify-between gap-3">
                                 <h2 id="hero-caption-title" class="text-lg sm:text-2xl font-semibold tracking-tight text-white group-hover/hero-link:text-amber-200 transition-colors">
                                     Megawatt Scale
@@ -1076,7 +1154,7 @@
                         </a>
 
                         <div
-                            class="flex items-center gap-3 self-start lg:self-end bg-indigo-950/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-pink-300/25">
+                            class="hero-caption-shell flex items-center gap-3 self-start lg:self-end px-3.5 py-1.5 rounded-full">
                             <span id="hero-caption-right" class="hidden sm:inline text-xs font-medium text-amber-200 transition-opacity duration-300">
                                 Utility &amp; Industrial EPC
                             </span>
@@ -1099,11 +1177,6 @@
                         </div>
                     </div>
                 </div>
-
-
-            </div>
-
-        </div>
     </section>
 
     <!-- 3. SUN-CYCLE SHOWPIECE: four stats act as tabs, each morphs the canvas into its own scene -->
