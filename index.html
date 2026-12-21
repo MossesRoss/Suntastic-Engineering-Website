@@ -311,6 +311,32 @@
             box-shadow: 0 0 0 3px rgba(236, 72, 153, .22), 0 12px 28px -10px rgba(236, 72, 153, .45);
         }
 
+        .sc-graphic-wrap {
+            height: 145px;
+        }
+
+        #sun-canvas {
+            opacity: .62;
+        }
+
+        .sc-solar-art {
+            position: absolute;
+            inset: 0;
+            width: min(100%, 560px);
+            height: 100%;
+            margin: auto;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        @media (min-width: 640px) {
+            .sc-graphic-wrap { height: 190px; }
+        }
+
+        @media (min-width: 1700px) {
+            .sc-graphic-wrap { height: 230px; }
+        }
+
         /* Optical Normalization for Client & Empanelment Cards */
         .client-logo-card,
         .empanelment-badge-card {
@@ -887,9 +913,6 @@
 
             /* Hall of Fame panel: 420x404 -> 525x505, grows up/right from its bottom-left corner */
             #hof-panel { transform: scale(1.25); transform-origin: left bottom; }
-            /* Sun-cycle canvas */
-            #sun-canvas { height: 575px !important; }
-
             /* Client & Empanelment cards */
             .client-logo-card { width: 269px !important; min-height: 165px !important; }
             .client-logo-card img { max-height: 90px !important; max-width: 244px !important; }
@@ -1210,8 +1233,39 @@
                 </button>
             </div>
 
-            <div class="relative mt-6">
-                <canvas id="sun-canvas" class="w-full h-[300px] sm:h-[460px]" aria-hidden="true"></canvas>
+            <div class="relative mt-3 sc-graphic-wrap">
+                <canvas id="sun-canvas" class="w-full h-full" aria-hidden="true"></canvas>
+                <svg class="sc-solar-art" viewBox="0 0 500 190" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="solar-panel-fill" x1="120" y1="68" x2="390" y2="157" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#38BDF8" stop-opacity=".34" />
+                            <stop offset="1" stop-color="#1D4ED8" stop-opacity=".12" />
+                        </linearGradient>
+                        <linearGradient id="solar-panel-edge" x1="100" y1="70" x2="420" y2="155" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FDE68A" />
+                            <stop offset=".52" stop-color="#FDBA74" />
+                            <stop offset="1" stop-color="#F0ABFC" />
+                        </linearGradient>
+                        <radialGradient id="solar-sun-glow">
+                            <stop stop-color="#FDE68A" stop-opacity=".38" />
+                            <stop offset="1" stop-color="#FDE68A" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="250" cy="45" r="44" fill="url(#solar-sun-glow)" />
+                    <circle cx="250" cy="45" r="12" fill="#FDE68A" fill-opacity=".92" />
+                    <g stroke="#FDE68A" stroke-linecap="round" stroke-opacity=".72" stroke-width="2">
+                        <path d="M250 21V15M250 75v-6M226 45h-6M280 45h-6M233 28l-5-5M272 67l-5-5M267 28l5-5M228 67l5-5" />
+                    </g>
+                    <path d="M105 77 395 77 432 151 68 151 105 77Z" fill="url(#solar-panel-fill)" stroke="url(#solar-panel-edge)" stroke-width="2" />
+                    <g stroke="#BAE6FD" stroke-opacity=".78" stroke-width="1.2">
+                        <path d="m163 78-18 72M221 78l-6 72M279 78l6 72M337 78l18 72" />
+                        <path d="m96 96 308 0M87 116h326M77 136h346" />
+                    </g>
+                    <g stroke="#FDE68A" stroke-opacity=".62" stroke-width="2" stroke-linecap="round">
+                        <path d="m154 152-8 22M346 152l8 22M140 175h220" />
+                    </g>
+                    <path d="M105 77 395 77 432 151 68 151 105 77Z" stroke="#fff" stroke-opacity=".22" stroke-width="1" />
+                </svg>
             </div>
         </div>
     </section>
