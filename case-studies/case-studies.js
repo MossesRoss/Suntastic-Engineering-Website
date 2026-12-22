@@ -4,6 +4,24 @@
         throw new Error("Case study data did not load.");
     }
 
+    const scriptEl = document.currentScript || document.querySelector('script[src*="case-studies.js"]');
+    const scriptSrc = scriptEl ? (scriptEl.getAttribute("src") || "") : "";
+    const SITE_ROOT = scriptSrc.startsWith("../")
+        ? "../../"
+        : scriptSrc.startsWith("case-studies/")
+            ? ""
+            : "../";
+    const CS_ROOT = scriptSrc.startsWith("../")
+        ? "../"
+        : scriptSrc.startsWith("case-studies/")
+            ? "case-studies/"
+            : "";
+
+    function resolveSiteHref(href) {
+        if (!href || /^(https?:|mailto:|tel:|#)/.test(href)) return href;
+        return `${SITE_ROOT}${href.replace(/^\/+/, "")}`;
+    }
+
     function caseCard(study) {
         return `
             <article class="cs-card">
@@ -14,7 +32,7 @@
                 <p class="cs-kpi">${study.capacity}</p>
                 <h3>${study.headline}</h3>
                 <p class="cs-client">${study.client}</p>
-                <a class="cs-text-link" href="/case-studies/${study.slug}/">Read Case Study <span aria-hidden="true">→</span></a>
+                <a class="cs-text-link" href="${CS_ROOT}${study.slug}/index.html">Read Case Study <span aria-hidden="true">→</span></a>
             </article>`;
     }
 
@@ -29,7 +47,7 @@
                 <h3>${project.headline}</h3>
                 <p class="cs-client">${project.client}</p>
                 ${project.detail ? `<p class="cs-supporting">${project.detail}</p>` : ""}
-                <a class="cs-text-link" href="${project.href}">Discuss a similar project <span aria-hidden="true">→</span></a>
+                <a class="cs-text-link" href="${resolveSiteHref(project.href)}">Discuss a similar project <span aria-hidden="true">→</span></a>
             </article>`;
     }
 
@@ -40,7 +58,7 @@
                     <p class="cs-kpi">250 kWp + 100 kWp</p>
                     <h3>College and university installations</h3>
                     <p class="cs-client">KSR College of Technology (250 kWp, Namakkal) · Bharath University (100 kWp, Chennai)</p>
-                    <a class="cs-text-link" href="/case-studies/mpm-textile-mills-200kwp-kangeyam/#supporting-proof">See supporting proof <span aria-hidden="true">→</span></a>
+                    <a class="cs-text-link" href="${CS_ROOT}mpm-textile-mills-200kwp-kangeyam/index.html#supporting-proof">See supporting proof <span aria-hidden="true">→</span></a>
                 </article>`;
     }
 
@@ -198,12 +216,12 @@
                 </div>
             </section>` : "";
         const secondaryCta = study.cta.secondaryLabel ? `
-            <a class="cs-button cs-button-secondary" href="${study.cta.secondaryHref}">${study.cta.secondaryLabel}</a>` : "";
+            <a class="cs-button cs-button-secondary" href="${resolveSiteHref(study.cta.secondaryHref)}">${study.cta.secondaryLabel}</a>` : "";
 
         container.innerHTML = `
             <section class="cs-detail-hero">
                 <div class="cs-detail-hero-inner">
-                    <a class="cs-back-link" href="/case-studies/">← All case studies</a>
+                    <a class="cs-back-link" href="${CS_ROOT}index.html">← All case studies</a>
                     <span class="cs-badge">${study.categoryLabel}</span>
                     <p class="cs-eyebrow">${study.client} · ${study.location}</p>
                     <h1>${study.headline}</h1>
@@ -243,7 +261,7 @@
                     <p class="cs-eyebrow">${study.cta.eyebrow}</p>
                     <h2>${study.cta.label}</h2>
                     <div class="cs-cta-actions">
-                        <a class="cs-button" href="${study.cta.href}">${study.cta.label}</a>
+                        <a class="cs-button" href="${resolveSiteHref(study.cta.href)}">${study.cta.label}</a>
                         ${secondaryCta}
                     </div>
                 </section>
@@ -251,6 +269,25 @@
             </div>`;
     }
 
+    function initMobileMenu() {
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        if (!mobileBtn || !mobileMenu) return;
+        const setMenu = (open) => {
+            mobileMenu.classList.toggle("hidden", !open);
+            mobileBtn.setAttribute("aria-expanded", String(open));
+        };
+        mobileBtn.addEventListener("click", () => setMenu(mobileMenu.classList.contains("hidden")));
+        mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setMenu(false);
+        });
+        window.matchMedia("(min-width: 1280px)").addEventListener("change", (e) => {
+            if (e.matches) setMenu(false);
+        });
+    }
+
+    initMobileMenu();
     renderHub();
     renderDetail();
 })();

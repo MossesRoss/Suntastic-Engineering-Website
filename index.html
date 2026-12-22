@@ -5,12 +5,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- SEO Metadata: Clean, high-intent regional positioning for Tamil Nadu & Kerala -->
-    <title>Suntastic Engineering | Rooftop Solar & Industrial EPC — Chennai, Coimbatore & Kerala</title>
+    <!-- SEO Metadata: India-wide solar EPC with strong regional search coverage -->
+    <title>Suntastic Engineering | Solar EPC Across India — Rooftop &amp; Industrial</title>
     <meta name="description"
-        content="Engineered for ₹0 electricity bills and 25-year reliability. Suntastic Engineering Pvt Ltd is an MNRE & TANGEDCO empanelled solar EPC contractor and MES 'S' Class partner. Claim up to ₹1,00,000 subsidy." />
+        content="Suntastic Engineering delivers rooftop and industrial solar EPC projects across India. MNRE and TANGEDCO empanelled, MES 'S' Class partner, with 25-year performance." />
     <meta name="keywords"
-        content="Suntastic Engineering, rooftop solar Chennai, solar company Coimbatore, PM Surya Ghar subsidy Tamil Nadu, industrial solar EPC, TANGEDCO net metering, KSEB ANERT solar" />
+        content="Suntastic Engineering, solar EPC across India, pan India solar company, rooftop solar Chennai, solar company Coimbatore, PM Surya Ghar subsidy Tamil Nadu, industrial solar EPC, TANGEDCO net metering, KSEB ANERT solar" />
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="images/logo.png" />
     <link rel="canonical" href="https://suntasticsolarsystems.com/" />
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Suntastic Engineering" />
     <meta property="og:description"
-        content="25,000+ solar installations across homes, factories, hospitals, and government infrastructure in South India." />
+        content="25,000+ solar installations for homes, factories, hospitals, and government infrastructure across India." />
     <meta property="og:url" content="https://suntasticsolarsystems.com/" />
     <meta property="og:site_name" content="Suntastic Engineering" />
     <meta property="og:image" content="https://suntasticsolarsystems.com/images/logo.png" />
@@ -38,7 +38,7 @@
       "name": "Suntastic Engineering Private Limited",
       "url": "https://suntasticsolarsystems.com/",
       "telephone": "+91-8148133644",
-      "email": "info@suntasticsolarsystems.com",
+      "email": "marketing@suntasticsolarsystems.com",
       "address": [
         {
           "@context": "https://schema.org",
@@ -331,13 +331,13 @@
             outline-offset: 2px;
         }
 
-        /* Sun-Cycle Showpiece Section: Rich Magenta-Solar-Prism Skies */
+        /* Sun-Cycle Showpiece: a responsive day arc and luminous solar scene */
         .sc-bg { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
         .sc-bg.is-on { opacity: 1; }
-        .sc-dawn { background: linear-gradient(165deg, #2E1065 0%, #A21CAF 42%, #F43F5E 75%, #F59E0B 105%); }
-        .sc-noon { background: linear-gradient(155deg, #0C4A6E 0%, #2563EB 34%, #C026D3 74%, #F97316 115%); }
-        .sc-dusk { background: linear-gradient(165deg, #3B0764 0%, #BE185D 44%, #EC4899 72%, #F97316 105%); }
-        .sc-night { background: linear-gradient(165deg, #0B061E 0%, #1E1B4B 52%, #581C87 100%); }
+        .sc-dawn { background: linear-gradient(145deg, #183B74 0%, #7462D8 48%, #F2A477 100%); }
+        .sc-noon { background: linear-gradient(145deg, #075985 0%, #2563EB 48%, #A855C7 100%); }
+        .sc-dusk { background: linear-gradient(145deg, #3B327E 0%, #C45C8A 58%, #F5A35B 100%); }
+        .sc-golden-hour { background: linear-gradient(145deg, #293563 0%, #6964A8 54%, #E59A86 100%); }
 
         /* Stat tabs: the active one is boxed with luminous magenta-gold glow */
         .sc-stat {
@@ -356,29 +356,77 @@
         }
 
         .sc-graphic-wrap {
-            height: 145px;
+            height: 250px;
         }
 
         #sun-canvas {
-            opacity: .62;
+            opacity: .38;
         }
 
         .sc-solar-art {
             position: absolute;
             inset: 0;
-            width: min(100%, 560px);
+            width: min(100%, 1000px);
             height: 100%;
             margin: auto;
             overflow: visible;
             pointer-events: none;
         }
 
+        .sc-sun {
+            transform-box: view-box;
+            transform-origin: 0 0;
+            transition: transform 1s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .sc-phase-label {
+            position: absolute;
+            top: .75rem;
+            left: 50%;
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            transform: translateX(-50%);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, .24);
+            padding: .45rem .8rem;
+            color: rgba(255, 255, 255, .92);
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            backdrop-filter: blur(12px);
+        }
+
+        .sc-phase-label::before {
+            width: .45rem;
+            height: .45rem;
+            border-radius: 50%;
+            background: #fde68a;
+            box-shadow: 0 0 12px rgba(253, 230, 138, .75);
+            content: '';
+        }
+
         @media (min-width: 640px) {
-            .sc-graphic-wrap { height: 190px; }
+            .sc-graphic-wrap { height: 320px; }
         }
 
         @media (min-width: 1700px) {
-            .sc-graphic-wrap { height: 230px; }
+            .sc-graphic-wrap { height: 360px; }
+        }
+
+        @media (max-width: 639px) {
+            .sc-graphic-wrap { height: 210px; }
+            .sc-phase-label { top: .25rem; font-size: .62rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sc-bg,
+            .sc-sun {
+                transition: none;
+            }
         }
 
         /* Optical Normalization for Client & Empanelment Cards */
@@ -954,18 +1002,17 @@
     <!-- 1. HIGH-CONVERSION NAVIGATION BAR -->
     <header
         class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-pink-100/90 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
             <!-- Official Suntastic Brand Logo -->
-            <a href="index.html" class="flex items-center gap-3 shrink-0">
-                <img src="images/logo.png" alt="Suntastic Engineering" class="h-[60px] w-auto object-contain"
+            <a href="index.html" aria-label="Suntastic Engineering Home" class="flex items-center gap-3 shrink-0">
+                <img src="images/logo.png" alt="Suntastic Engineering" class="h-[50px] sm:h-[60px] w-auto object-contain"
                     onerror="this.style.display='none';document.getElementById('fallback-logo').style.display='flex';" />
                 <div id="fallback-logo" class="hidden items-center gap-2.5">
                     <svg class="w-11 h-11 text-[#F59E0B]" viewBox="0 0 64 64" fill="none">
                         <circle cx="32" cy="32" r="26" stroke="currentColor" stroke-width="4" stroke-dasharray="12 6" />
                         <circle cx="32" cy="32" r="20" stroke="#EC4899" stroke-width="3" stroke-dasharray="10 5" />
-                        <circle cx="32" cy="32" r="14" stroke="#8B5CF6" stroke-width="2.5"
-                            stroke-dasharray="8 4" />
+                        <circle cx="32" cy="32" r="14" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="8 4" />
                     </svg>
                     <span class="font-bold text-xl tracking-wider text-indigo-950">
                         SUN TASTIC<sup class="text-xs font-semibold ml-0.5 text-pink-600">TM</sup>
@@ -973,49 +1020,41 @@
                 </div>
             </a>
 
-            <!-- Center Navigation: High-Intent Marketing Links -->
-            <nav class="hidden xl:flex items-center gap-8 text-sm font-medium text-slate-700">
+            <!-- Center Navigation -->
+            <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-700">
+                <a href="index.html" aria-current="page" class="text-pink-600 font-semibold transition whitespace-nowrap">Home</a>
                 <a href="about-us.html" class="hover:text-pink-600 transition whitespace-nowrap">About Us</a>
 
-                <!-- Solutions Dropdown (6 Core Solutions — Solid Crisp Surface to Prevent Nested Backdrop-Filter Glitch) -->
+                <!-- Solutions Dropdown (Solid Opaque Card — Glitch-Free Hover) -->
                 <div class="relative group py-6">
-                    <button type="button"
-                        class="flex items-center gap-1.5 hover:text-pink-600 transition whitespace-nowrap">
+                    <button type="button" class="flex items-center gap-1.5 hover:text-pink-600 transition whitespace-nowrap">
                         <span>Solutions</span>
-                        <i
-                            class="fa-solid fa-chevron-down text-xs text-pink-400 group-hover:rotate-180 transition-transform"></i>
+                        <i class="fa-solid fa-chevron-down text-xs text-pink-400 group-hover:rotate-180 transition-transform"></i>
                     </button>
                     <div
                         class="absolute left-0 top-full pt-1 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-150 z-50">
-                        <div
-                            class="w-72 bg-white rounded-xl border border-pink-100 shadow-xl shadow-pink-500/10 p-2 space-y-1">
-                            <a href="solutions/megawatt-scale.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-amber-50 transition">
+                        <div class="w-72 bg-white rounded-xl border border-pink-100 shadow-xl shadow-pink-500/10 p-2 space-y-1">
+                            <a href="solutions/megawatt-scale.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-amber-50 transition">
                                 <div class="text-xs font-semibold text-orange-700">Megawatt Scale</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Utility &amp; industrial solar power plants</div>
                             </a>
-                            <a href="solutions/on-grid.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-pink-50 transition">
+                            <a href="solutions/on-grid.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-pink-50 transition">
                                 <div class="text-xs font-semibold text-pink-700">On-Grid</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Grid-tied net-metering solar systems</div>
                             </a>
-                            <a href="solutions/off-grid.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-violet-50 transition">
+                            <a href="solutions/off-grid.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-violet-50 transition">
                                 <div class="text-xs font-semibold text-violet-700">Off-Grid</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Standalone solar + battery power</div>
                             </a>
-                            <a href="solutions/hybrid.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-teal-50 transition">
+                            <a href="solutions/hybrid.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-teal-50 transition">
                                 <div class="text-xs font-semibold text-teal-700">Hybrid</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Net-metering with seamless backup</div>
                             </a>
-                            <a href="solutions/substations.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-sky-50 transition">
+                            <a href="solutions/substations.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-sky-50 transition">
                                 <div class="text-xs font-semibold text-sky-700">Substations</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Turnkey AIS &amp; GIS HV substations</div>
                             </a>
-                            <a href="solutions/bess.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-fuchsia-50 transition">
+                            <a href="solutions/bess.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-fuchsia-50 transition">
                                 <div class="text-xs font-semibold text-fuchsia-700">BESS</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Battery Energy Storage Systems</div>
                             </a>
@@ -1023,15 +1062,15 @@
                     </div>
                 </div>
 
-                <a href="residential.html" class="hover:text-pink-600 transition whitespace-nowrap">Residential Rooftop</a>
-                <a href="calculator.html" class="hover:text-pink-600 transition whitespace-nowrap">Solar Calculator</a>
+                <a href="residential.html" class="hover:text-pink-600 transition whitespace-nowrap">Residential</a>
+                <a href="calculator.html" class="hover:text-pink-600 transition whitespace-nowrap">Calculator</a>
                 <a href="projects.html" class="hover:text-pink-600 transition whitespace-nowrap">Projects</a>
-                <a href="case-studies/" class="hover:text-pink-600 transition whitespace-nowrap">Case Studies</a>
+                <a href="case-studies/index.html" class="hover:text-pink-600 transition whitespace-nowrap">Case Studies</a>
                 <a href="blog.html" class="hover:text-pink-600 transition whitespace-nowrap">Blog</a>
             </nav>
 
-            <!-- Right Action: Direct Helpline + Sunset Magenta-Orange CTA -->
-            <div class="hidden xl:flex items-center gap-5 shrink-0">
+            <!-- Right Action: Direct Helpline + Sunset CTA -->
+            <div class="hidden xl:flex items-center gap-4 shrink-0">
                 <a href="tel:+918148133644"
                     class="text-sm font-medium text-indigo-950 hover:text-pink-600 transition whitespace-nowrap flex items-center gap-2 tabular-nums">
                     <i class="fa-solid fa-phone text-xs text-pink-600"></i>
@@ -1044,35 +1083,36 @@
             </div>
 
             <!-- Mobile Menu Trigger -->
-            <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden p-2 text-indigo-900 hover:text-pink-600" aria-label="Menu">
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+                class="xl:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-xl text-indigo-900 hover:text-pink-600 hover:bg-pink-50/60 transition" aria-label="Menu">
                 <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
 
         <!-- Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-pink-100 px-6 py-6 space-y-4">
-            <a href="about-us.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">About Us</a>
-            <div class="space-y-2.5 pt-1 pb-1 border-y border-pink-100/80">
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-pink-100 px-4 sm:px-6 py-5 space-y-2 max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-xl">
+            <a href="index.html" aria-current="page" class="block py-2 text-base font-semibold text-pink-600">Home</a>
+            <a href="about-us.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">About Us</a>
+            <div class="space-y-2 py-2.5 border-y border-pink-100/80">
                 <div class="text-xs font-semibold uppercase tracking-wider text-pink-600">Solutions</div>
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="solutions/megawatt-scale.html" class="block text-sm font-medium text-indigo-950 hover:text-orange-600">Megawatt Scale</a>
-                    <a href="solutions/on-grid.html" class="block text-sm font-medium text-indigo-950 hover:text-pink-600">On-Grid</a>
-                    <a href="solutions/off-grid.html" class="block text-sm font-medium text-indigo-950 hover:text-violet-600">Off-Grid</a>
-                    <a href="solutions/hybrid.html" class="block text-sm font-medium text-indigo-950 hover:text-teal-600">Hybrid</a>
-                    <a href="solutions/substations.html" class="block text-sm font-medium text-indigo-950 hover:text-sky-600">Substations</a>
-                    <a href="solutions/bess.html" class="block text-sm font-medium text-indigo-950 hover:text-fuchsia-600">BESS</a>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <a href="solutions/megawatt-scale.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-orange-600">Megawatt Scale</a>
+                    <a href="solutions/on-grid.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-pink-600">On-Grid</a>
+                    <a href="solutions/off-grid.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-violet-600">Off-Grid</a>
+                    <a href="solutions/hybrid.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-teal-600">Hybrid</a>
+                    <a href="solutions/substations.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-sky-600">Substations</a>
+                    <a href="solutions/bess.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-fuchsia-600">BESS</a>
                 </div>
             </div>
-            <a href="residential.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Residential Rooftop</a>
-            <a href="calculator.html" class="block text-base font-medium text-indigo-950 hover:text-violet-600">Solar Calculator</a>
-            <a href="projects.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Projects</a>
-            <a href="case-studies/" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Case Studies</a>
-            <a href="blog.html" class="block text-base font-medium text-indigo-950 hover:text-violet-600">Blog</a>
-            <div class="pt-4 border-t border-pink-100 flex flex-col gap-3">
-                <a href="tel:+918148133644" class="text-sm font-medium text-pink-700 tabular-nums">Call +91 81481
-                    33644</a>
+            <a href="residential.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Residential Rooftop</a>
+            <a href="calculator.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Solar Calculator</a>
+            <a href="projects.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Projects</a>
+            <a href="case-studies/index.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Case Studies</a>
+            <a href="blog.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Blog</a>
+            <div class="pt-3 border-t border-pink-100 flex flex-col gap-3">
+                <a href="tel:+918148133644" class="py-2 text-sm font-medium text-pink-700 tabular-nums">Call +91 81481 33644</a>
                 <a href="#consultation"
-                    class="w-full py-3 rounded-full bg-gradient-to-r from-orange-500 via-pink-600 to-fuchsia-600 hover:from-orange-600 hover:via-pink-700 hover:to-fuchsia-700 text-white text-center text-sm font-semibold shadow-md shadow-pink-500/20">
+                    class="w-full py-3.5 rounded-full bg-gradient-to-r from-orange-500 via-pink-600 to-fuchsia-600 hover:from-orange-600 hover:via-pink-700 hover:to-fuchsia-700 text-white text-center text-sm font-semibold shadow-md shadow-pink-500/20">
                     Get Free Quote
                 </a>
             </div>
@@ -1228,12 +1268,12 @@
                 </div>
     </section>
 
-    <!-- 3. SUN-CYCLE SHOWPIECE: four stats act as tabs, each morphs the canvas into its own scene -->
+    <!-- 3. SUN-CYCLE SHOWPIECE: performance highlights move the sun across the day -->
     <section id="sun-cycle" class="relative overflow-hidden text-white bg-[#1E103C]">
         <div class="sc-bg sc-dawn" aria-hidden="true"></div>
         <div class="sc-bg sc-noon is-on" aria-hidden="true"></div>
         <div class="sc-bg sc-dusk" aria-hidden="true"></div>
-        <div class="sc-bg sc-night" aria-hidden="true"></div>
+        <div class="sc-bg sc-golden-hour" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-24">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-300 mb-3">Performance</p>
@@ -1260,37 +1300,45 @@
             </div>
 
             <div class="relative mt-3 sc-graphic-wrap">
+                <div id="sc-phase-label" class="sc-phase-label" aria-label="Sun position: solar noon">Solar noon</div>
                 <canvas id="sun-canvas" class="w-full h-full" aria-hidden="true"></canvas>
-                <svg class="sc-solar-art" viewBox="0 0 500 190" fill="none" aria-hidden="true">
+                <svg class="sc-solar-art" viewBox="0 0 900 320" fill="none" aria-hidden="true">
                     <defs>
-                        <linearGradient id="solar-panel-fill" x1="120" y1="68" x2="390" y2="157" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#38BDF8" stop-opacity=".34" />
-                            <stop offset="1" stop-color="#1D4ED8" stop-opacity=".12" />
+                        <linearGradient id="solar-panel-fill" x1="160" y1="160" x2="750" y2="280" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#BAE6FD" stop-opacity=".3" />
+                            <stop offset="1" stop-color="#1D4ED8" stop-opacity=".2" />
                         </linearGradient>
-                        <linearGradient id="solar-panel-edge" x1="100" y1="70" x2="420" y2="155" gradientUnits="userSpaceOnUse">
+                        <linearGradient id="solar-panel-edge" x1="110" y1="165" x2="790" y2="275" gradientUnits="userSpaceOnUse">
                             <stop stop-color="#FDE68A" />
-                            <stop offset=".52" stop-color="#FDBA74" />
-                            <stop offset="1" stop-color="#F0ABFC" />
+                            <stop offset=".5" stop-color="#FFF7D6" />
+                            <stop offset="1" stop-color="#FDBA74" />
                         </linearGradient>
                         <radialGradient id="solar-sun-glow">
-                            <stop stop-color="#FDE68A" stop-opacity=".38" />
+                            <stop stop-color="#FDE68A" stop-opacity=".5" />
                             <stop offset="1" stop-color="#FDE68A" stop-opacity="0" />
                         </radialGradient>
                     </defs>
-                    <circle cx="250" cy="45" r="44" fill="url(#solar-sun-glow)" />
-                    <circle cx="250" cy="45" r="12" fill="#FDE68A" fill-opacity=".92" />
-                    <g stroke="#FDE68A" stroke-linecap="round" stroke-opacity=".72" stroke-width="2">
-                        <path d="M250 21V15M250 75v-6M226 45h-6M280 45h-6M233 28l-5-5M272 67l-5-5M267 28l5-5M228 67l5-5" />
+                    <path d="M105 202C270-35 630-35 795 202" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="4 10" />
+                    <path d="M92 218H808" stroke="#fff" stroke-opacity=".22" stroke-width="1" />
+                    <ellipse cx="450" cy="269" rx="360" ry="28" fill="#0F172A" fill-opacity=".13" />
+                    <g id="sc-sun" class="sc-sun" transform="translate(450 48)">
+                        <circle r="78" fill="url(#solar-sun-glow)" />
+                        <circle r="18" fill="#FFF4C2" />
+                        <circle r="12" fill="#FDE68A" />
+                        <g stroke="#FFF4C2" stroke-linecap="round" stroke-opacity=".85" stroke-width="2">
+                            <path d="M0-31v-8M0 31v8M-31 0h-8M31 0h8M-22-22l-6-6M22 22l6 6M22-22l6-6M-22 22l-6 6" />
+                        </g>
                     </g>
-                    <path d="M105 77 395 77 432 151 68 151 105 77Z" fill="url(#solar-panel-fill)" stroke="url(#solar-panel-edge)" stroke-width="2" />
-                    <g stroke="#BAE6FD" stroke-opacity=".78" stroke-width="1.2">
-                        <path d="m163 78-18 72M221 78l-6 72M279 78l6 72M337 78l18 72" />
-                        <path d="m96 96 308 0M87 116h326M77 136h346" />
+                    <path d="m238 158 424 0 108 112H130l108-112Z" fill="url(#solar-panel-fill)" stroke="url(#solar-panel-edge)" stroke-width="2.5" />
+                    <path d="m238 158 424 0 108 112H130l108-112Z" fill="#0F172A" fill-opacity=".1" />
+                    <g stroke="#DDF4FF" stroke-opacity=".82" stroke-width="1.5">
+                        <path d="m302 159-55 110M366 159l-28 110M430 159l-5 110M494 159l18 110M558 159l42 110M622 159l65 110" />
+                        <path d="m216 181 468 0M194 204h512M171 236h558" />
                     </g>
-                    <g stroke="#FDE68A" stroke-opacity=".62" stroke-width="2" stroke-linecap="round">
-                        <path d="m154 152-8 22M346 152l8 22M140 175h220" />
+                    <g stroke="#FDE68A" stroke-opacity=".72" stroke-width="2.5" stroke-linecap="round">
+                        <path d="m284 271-13 27M616 271l13 27M248 299h404" />
                     </g>
-                    <path d="M105 77 395 77 432 151 68 151 105 77Z" stroke="#fff" stroke-opacity=".22" stroke-width="1" />
+                    <path d="m238 158 424 0 108 112H130l108-112Z" stroke="#fff" stroke-opacity=".32" stroke-width="1" />
                 </svg>
             </div>
         </div>
@@ -1600,8 +1648,7 @@
                         </summary>
                         <div class="faq-content overflow-hidden">
                             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                                We execute residential, commercial, and government installations across Tamil Nadu and
-                                Kerala, supported by our offices in <strong class="text-indigo-950">Chennai (Chrompet)</strong>,
+                                We deliver residential, commercial, and government solar projects across India, supported by our offices in <strong class="text-indigo-950">Chennai (Chrompet)</strong>,
                                 <strong class="text-indigo-950">Coimbatore
                                     (Madukkarai)</strong>, <strong class="text-indigo-950">Palakkad</strong>, and
                                 <strong class="text-indigo-950">Thiruvananthapuram</strong>.
@@ -1638,7 +1685,7 @@
                     <article style="--spot-color: rgba(236, 72, 153, 0.10);"
                         class="spotlight-card group flex flex-col justify-between rounded-2xl border border-pink-100 bg-white overflow-hidden hover:border-pink-300 hover:shadow-xl hover:shadow-pink-500/10 transition-all duration-300">
                         <div class="relative z-10">
-                            <a href="blog.html" class="block relative aspect-[16/10] overflow-hidden bg-indigo-950">
+                            <a href="blogs/pm-surya-ghar-3kw-rooftop-solar-tamil-nadu-subsidy-price-savings-2026.html" class="block relative aspect-[16/10] overflow-hidden bg-indigo-950">
                                 <img src="images/Sunlit Rooftop Solar Array.png"
                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80';"
                                     alt="PM Surya Ghar and Tamil Nadu State Rooftop Solar Subsidy Guide"
@@ -1664,7 +1711,7 @@
 
                                 <h3
                                     class="text-base sm:text-lg font-semibold text-indigo-950 leading-snug group-hover:text-pink-600 transition-colors">
-                                    <a href="blog.html">
+                                    <a href="blogs/pm-surya-ghar-3kw-rooftop-solar-tamil-nadu-subsidy-price-savings-2026.html">
                                         PM Surya Ghar + TN State Subsidy: How to Claim the Full ₹1,00,000 Direct Bank
                                         Credit
                                     </a>
@@ -1679,7 +1726,7 @@
 
                         <div
                             class="relative z-10 px-6 sm:px-7 pb-6 pt-4 border-t border-pink-50 flex items-center justify-between">
-                            <a href="blog.html"
+                            <a href="blogs/pm-surya-ghar-3kw-rooftop-solar-tamil-nadu-subsidy-price-savings-2026.html"
                                 class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-950 group-hover:text-pink-600 transition">
                                 <span>Read Technical Brief</span>
                                 <i
@@ -1693,10 +1740,10 @@
                     <article style="--spot-color: rgba(249, 115, 22, 0.10);"
                         class="spotlight-card group flex flex-col justify-between rounded-2xl border border-amber-100 bg-white overflow-hidden hover:border-orange-300 hover:shadow-xl hover:shadow-orange-500/10 transition-all duration-300">
                         <div class="relative z-10">
-                            <a href="blog.html" class="block relative aspect-[16/10] overflow-hidden bg-indigo-950">
+                            <a href="blogs/n-type-topcon-vs-mono-perc-solar-panels-tamil-nadu.html" class="block relative aspect-[16/10] overflow-hidden bg-indigo-950">
                                 <img src="images/panel2.jpg"
                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1200&q=80';"
-                                    alt="N-Type TOPCon vs Mono-PERC Solar Modules in South India"
+                                    alt="N-Type TOPCon vs Mono-PERC Solar Modules for Indian conditions"
                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                                 <div
                                     class="absolute inset-0 bg-gradient-to-t from-amber-950/45 via-transparent to-transparent">
@@ -1719,7 +1766,7 @@
 
                                 <h3
                                     class="text-base sm:text-lg font-semibold text-indigo-950 leading-snug group-hover:text-orange-600 transition-colors">
-                                    <a href="blog.html">
+                                    <a href="blogs/n-type-topcon-vs-mono-perc-solar-panels-tamil-nadu.html">
                                         N-Type TOPCon vs. Mono-PERC: Why Cell Chemistry Dictates 25-Year Generation
                                         Yield
                                     </a>
@@ -1734,7 +1781,7 @@
 
                         <div
                             class="relative z-10 px-6 sm:px-7 pb-6 pt-4 border-t border-amber-50 flex items-center justify-between">
-                            <a href="blog.html"
+                            <a href="blogs/n-type-topcon-vs-mono-perc-solar-panels-tamil-nadu.html"
                                 class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-950 group-hover:text-orange-600 transition">
                                 <span>Read Technical Brief</span>
                                 <i
@@ -1748,7 +1795,7 @@
                     <article style="--spot-color: rgba(20, 184, 166, 0.10);"
                         class="spotlight-card group flex flex-col justify-between rounded-2xl border border-teal-100 bg-white overflow-hidden hover:border-teal-300 hover:shadow-xl hover:shadow-teal-500/10 transition-all duration-300">
                         <div class="relative z-10">
-                            <a href="blog.html" class="block relative aspect-[16/10] overflow-hidden bg-indigo-950">
+                            <a href="blog.html#post-5" class="block relative aspect-[16/10] overflow-hidden bg-indigo-950">
                                 <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
                                     alt="Commercial and Industrial Rooftop Solar ROI in Tamil Nadu and Kerala"
                                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
@@ -1780,7 +1827,7 @@
                                 </h3>
 
                                 <p class="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-3">
-                                    How factories, textile mills, and hospitals across South India achieve a 2.8-year
+                                    How factories, textile mills, and hospitals achieve a 2.8-year
                                     payback while hedging against peak-hour grid demand charges.
                                 </p>
                             </div>
@@ -1788,7 +1835,7 @@
 
                         <div
                             class="relative z-10 px-6 sm:px-7 pb-6 pt-4 border-t border-teal-50 flex items-center justify-between">
-                            <a href="blog.html"
+                            <a href="blog.html#post-5"
                                 class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-950 group-hover:text-teal-600 transition">
                                 <span>Read Technical Brief</span>
                                 <i
@@ -1839,9 +1886,9 @@
                         <div>
                             <span
                                 class="text-xs uppercase tracking-wider text-violet-500 font-semibold block">Email</span>
-                            <a href="mailto:info@suntasticsolarsystems.com"
+                            <a href="mailto:marketing@suntasticsolarsystems.com"
                                 class="text-slate-700 hover:text-pink-600 transition mt-1 inline-block">
-                                info@suntasticsolarsystems.com
+                                marketing@suntasticsolarsystems.com
                             </a>
                         </div>
                         <div class="grid grid-cols-2 gap-4 pt-2 text-xs text-slate-600 leading-relaxed">
@@ -1958,7 +2005,7 @@
                         Get in touch with our team of experts
                     </h2>
                     <p class="mt-2 text-sm text-white/95">
-                        MNRE & TANGEDCO Empanelled Solar EPC • Serving Tamil Nadu & Kerala
+                        MNRE &amp; TANGEDCO Empanelled Solar EPC • Projects across India
                     </p>
                 </div>
 
@@ -2009,7 +2056,7 @@
                     </a>
                     <p class="text-sm text-purple-200/75 leading-relaxed max-w-sm">
                         Providing innovative solar solutions for homes, industries, and government infrastructure.
-                        Committed to a sustainable future across South India.
+                        Committed to a sustainable future across India.
                     </p>
                     <address class="not-italic text-xs text-purple-300/65 leading-relaxed max-w-sm space-y-2">
                         <p><span class="text-pink-300">Registered office:</span> No. 69/27A, First Pillaiyar Koil Street, Lakshmipuram, Chrompet, Chennai – 600 044</p>
@@ -2041,6 +2088,7 @@
                 <div class="lg:col-span-3 space-y-3.5 text-sm">
                     <div class="text-white font-semibold tracking-tight mb-4">Company</div>
                     <ul class="space-y-3">
+                        <li><a href="index.html" aria-current="page" class="text-pink-300 font-semibold transition">Home</a></li>
                         <li><a href="#proof" class="hover:text-pink-300 transition">About</a></li>
                         <li><a href="residential.html" class="hover:text-amber-300 transition">Residential Rooftops</a></li>
                         <li><a href="commercial-industrial.html" class="hover:text-pink-300 transition">Commercial &
@@ -2048,7 +2096,7 @@
                         <li><a href="on-grid-hybrid.html" class="hover:text-teal-300 transition">On-Grid & Hybrid
                                 Systems</a></li>
                         <li><a href="projects.html" class="hover:text-pink-300 transition">Projects</a></li>
-                        <li><a href="case-studies/" class="hover:text-pink-300 transition">Case Studies</a></li>
+                        <li><a href="case-studies/index.html" class="hover:text-pink-300 transition">Case Studies</a></li>
                         <li><a href="career.html" class="hover:text-pink-300 transition">Career</a></li>
                     </ul>
                 </div>
@@ -2064,7 +2112,7 @@
                         <li><a href="on-grid-hybrid.html" class="hover:text-teal-300 transition">Net-Metering Guide</a>
                         </li>
                         <li><a href="blog.html" class="hover:text-pink-300 transition">Blog</a></li>
-                        <li><a href="gallary.html" class="hover:text-pink-300 transition">Photo Gallery</a></li>
+                        <li><a href="gallery.html" class="hover:text-pink-300 transition">Photo Gallery</a></li>
                     </ul>
                 </div>
             </div>
@@ -2096,7 +2144,7 @@
         mobileBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
         document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-        window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+        window.matchMedia('(min-width: 1280px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
         // Smart Aspect-Ratio Handler for Hero & Active Project Images
         // Preserves full-bleed object-cover for matching landscape photos; switches to object-contain
@@ -2690,6 +2738,15 @@
             if (!sec || !cv) return;
             const ctx = cv.getContext('2d');
             const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const sun = sec.querySelector('#sc-sun');
+            const phaseLabel = sec.querySelector('#sc-phase-label');
+            const backgrounds = sec.querySelectorAll('.sc-bg');
+            const sunPositions = [
+                { x: 150, y: 170, label: 'Morning light' },
+                { x: 450, y: 48, label: 'Solar noon' },
+                { x: 670, y: 73, label: 'Afternoon sun' },
+                { x: 780, y: 175, label: 'Golden hour' }
+            ];
             const N = 318, TAU = Math.PI * 2, GA = Math.PI * (3 - Math.sqrt(5)), D = 3.5;
             const clamp = x => Math.max(0, Math.min(1, x));
             const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -2793,6 +2850,13 @@
                 if (n === scene) return;
                 from = scene; scene = n; m = reduce ? 1 : 0;
                 tabs.forEach((b, i) => { b.classList.toggle('is-active', i === n); b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
+                backgrounds.forEach((background, i) => background.classList.toggle('is-on', i === n));
+                const sunPosition = sunPositions[n];
+                if (sun) sun.style.transform = `translate(${sunPosition.x}px, ${sunPosition.y}px)`;
+                if (phaseLabel) {
+                    phaseLabel.textContent = sunPosition.label;
+                    phaseLabel.setAttribute('aria-label', `Sun position: ${sunPosition.label}`);
+                }
                 if (reduce) draw();
             }
             tabs.forEach(b => b.addEventListener('click', () => go(+b.dataset.scene)));

@@ -104,11 +104,12 @@
 
 <body class="bg-white font-sans text-indigo-950 antialiased selection:bg-pink-600 selection:text-white">
     <header
-        class="sticky top-0 z-50 bg-white/92 backdrop-blur-xl border-b border-pink-100/90 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+        class="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-pink-100/90 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-            <a href="../index.html" class="flex items-center gap-3 shrink-0">
-                <img src="../images/logo.png" alt="Suntastic Engineering" class="h-[60px] w-auto object-contain"
+            <!-- Official Suntastic Brand Logo -->
+            <a href="../index.html" aria-label="Suntastic Engineering Home" class="flex items-center gap-3 shrink-0">
+                <img src="../images/logo.png" alt="Suntastic Engineering" class="h-[50px] sm:h-[60px] w-auto object-contain"
                     onerror="this.style.display='none';document.getElementById('fallback-logo').style.display='flex';" />
                 <div id="fallback-logo" class="hidden items-center gap-2.5">
                     <svg class="w-11 h-11 text-[#F59E0B]" viewBox="0 0 64 64" fill="none">
@@ -122,46 +123,41 @@
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-700">
+            <!-- Center Navigation -->
+            <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-700">
+                <a href="../index.html" class="hover:text-pink-600 transition whitespace-nowrap">Home</a>
                 <a href="../about-us.html" class="hover:text-pink-600 transition whitespace-nowrap">About Us</a>
 
+                <!-- Solutions Dropdown (Solid Opaque Card — Glitch-Free Hover) -->
                 <div class="relative group py-6">
-                    <button type="button" aria-current="page"
-                        class="flex items-center gap-1.5 text-pink-600 font-semibold transition whitespace-nowrap">
+                    <button type="button" aria-current="page" class="flex items-center gap-1.5 text-pink-600 font-semibold transition whitespace-nowrap">
                         <span>Solutions</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-pink-500 group-hover:rotate-180 transition-transform"></i>
+                        <i class="fa-solid fa-chevron-down text-xs text-pink-400 group-hover:rotate-180 transition-transform"></i>
                     </button>
                     <div
-                        class="absolute left-0 top-full pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                        <div
-                            class="w-72 bg-white rounded-xl border border-pink-100 shadow-xl shadow-pink-500/10 p-2 space-y-1">
-                            <a href="megawatt-scale.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-amber-50 transition">
+                        class="absolute left-0 top-full pt-1 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-150 z-50">
+                        <div class="w-72 bg-white rounded-xl border border-pink-100 shadow-xl shadow-pink-500/10 p-2 space-y-1">
+                            <a href="../solutions/megawatt-scale.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-amber-50 transition">
                                 <div class="text-xs font-semibold text-orange-700">Megawatt Scale</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Utility &amp; industrial solar power plants</div>
                             </a>
-                            <a href="on-grid.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-pink-50 transition">
+                            <a href="../solutions/on-grid.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-pink-50 transition">
                                 <div class="text-xs font-semibold text-pink-700">On-Grid</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Grid-tied net-metering solar systems</div>
                             </a>
-                            <a href="off-grid.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-violet-50 transition">
+                            <a href="../solutions/off-grid.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-violet-50 transition">
                                 <div class="text-xs font-semibold text-violet-700">Off-Grid</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Standalone solar + battery power</div>
                             </a>
-                            <a href="hybrid.html" aria-current="page"
-                                class="block px-3.5 py-2.5 rounded-lg bg-teal-50/90 transition">
+                            <a href="../solutions/hybrid.html" aria-current="page" class="block px-3.5 py-2.5 rounded-lg bg-teal-50 transition">
                                 <div class="text-xs font-semibold text-teal-700">Hybrid</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Net-metering with seamless backup</div>
                             </a>
-                            <a href="substations.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-sky-50 transition">
+                            <a href="../solutions/substations.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-sky-50 transition">
                                 <div class="text-xs font-semibold text-sky-700">Substations</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Turnkey AIS &amp; GIS HV substations</div>
                             </a>
-                            <a href="bess.html"
-                                class="block px-3.5 py-2.5 rounded-lg hover:bg-fuchsia-50 transition">
+                            <a href="../solutions/bess.html" class="block px-3.5 py-2.5 rounded-lg hover:bg-fuchsia-50 transition">
                                 <div class="text-xs font-semibold text-fuchsia-700">BESS</div>
                                 <div class="text-xs text-slate-500 mt-0.5">Battery Energy Storage Systems</div>
                             </a>
@@ -169,13 +165,15 @@
                     </div>
                 </div>
 
-                <a href="../residential.html" class="hover:text-pink-600 transition whitespace-nowrap">Residential Rooftop</a>
-                <a href="../calculator.html" class="hover:text-pink-600 transition whitespace-nowrap">Solar Calculator</a>
+                <a href="../residential.html" class="hover:text-pink-600 transition whitespace-nowrap">Residential</a>
+                <a href="../calculator.html" class="hover:text-pink-600 transition whitespace-nowrap">Calculator</a>
                 <a href="../projects.html" class="hover:text-pink-600 transition whitespace-nowrap">Projects</a>
+                <a href="../case-studies/index.html" class="hover:text-pink-600 transition whitespace-nowrap">Case Studies</a>
                 <a href="../blog.html" class="hover:text-pink-600 transition whitespace-nowrap">Blog</a>
             </nav>
 
-            <div class="hidden md:flex items-center gap-5 shrink-0">
+            <!-- Right Action: Direct Helpline + Sunset CTA -->
+            <div class="hidden xl:flex items-center gap-4 shrink-0">
                 <a href="tel:+918148133644"
                     class="text-sm font-medium text-indigo-950 hover:text-pink-600 transition whitespace-nowrap flex items-center gap-2 tabular-nums">
                     <i class="fa-solid fa-phone text-xs text-pink-600"></i>
@@ -187,33 +185,37 @@
                 </a>
             </div>
 
-            <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu"
-                class="lg:hidden p-2 text-indigo-900 hover:text-pink-600" aria-label="Menu">
+            <!-- Mobile Menu Trigger -->
+            <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"
+                class="xl:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-xl text-indigo-900 hover:text-pink-600 hover:bg-pink-50/60 transition" aria-label="Menu">
                 <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-pink-100 px-6 py-6 space-y-4">
-            <a href="../about-us.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">About Us</a>
-            <div class="space-y-2.5 pt-1 pb-1 border-y border-pink-100/80">
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-pink-100 px-4 sm:px-6 py-5 space-y-2 max-h-[calc(100dvh-5rem)] overflow-y-auto shadow-xl">
+            <a href="../index.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Home</a>
+            <a href="../about-us.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">About Us</a>
+            <div class="space-y-2 py-2.5 border-y border-pink-100/80">
                 <div class="text-xs font-semibold uppercase tracking-wider text-pink-600">Solutions</div>
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="megawatt-scale.html" class="block text-sm font-medium text-indigo-950 hover:text-orange-600">Megawatt Scale</a>
-                    <a href="on-grid.html" class="block text-sm font-medium text-indigo-950 hover:text-pink-600">On-Grid</a>
-                    <a href="off-grid.html" class="block text-sm font-medium text-indigo-950 hover:text-violet-600">Off-Grid</a>
-                    <a href="hybrid.html" aria-current="page" class="block text-sm font-semibold text-teal-600">Hybrid</a>
-                    <a href="substations.html" class="block text-sm font-medium text-indigo-950 hover:text-sky-600">Substations</a>
-                    <a href="bess.html" class="block text-sm font-medium text-indigo-950 hover:text-fuchsia-600">BESS</a>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <a href="../solutions/megawatt-scale.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-orange-600">Megawatt Scale</a>
+                    <a href="../solutions/on-grid.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-pink-600">On-Grid</a>
+                    <a href="../solutions/off-grid.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-violet-600">Off-Grid</a>
+                    <a href="../solutions/hybrid.html" aria-current="page" class="block py-1.5 text-sm font-semibold text-teal-600">Hybrid</a>
+                    <a href="../solutions/substations.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-sky-600">Substations</a>
+                    <a href="../solutions/bess.html" class="block py-1.5 text-sm font-medium text-indigo-950 hover:text-fuchsia-600">BESS</a>
                 </div>
             </div>
-            <a href="../residential.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Residential Rooftop</a>
-            <a href="../calculator.html" class="block text-base font-medium text-indigo-950 hover:text-violet-600">Solar Calculator</a>
-            <a href="../projects.html" class="block text-base font-medium text-indigo-950 hover:text-pink-600">Projects</a>
-            <a href="../blog.html" class="block text-base font-medium text-indigo-950 hover:text-violet-600">Blog</a>
-            <div class="pt-4 border-t border-pink-100 flex flex-col gap-3">
-                <a href="tel:+918148133644" class="text-sm font-medium text-pink-700 tabular-nums">Call +91 81481 33644</a>
+            <a href="../residential.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Residential Rooftop</a>
+            <a href="../calculator.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Solar Calculator</a>
+            <a href="../projects.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Projects</a>
+            <a href="../case-studies/index.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Case Studies</a>
+            <a href="../blog.html" class="block py-2 text-base font-medium text-indigo-950 hover:text-pink-600">Blog</a>
+            <div class="pt-3 border-t border-pink-100 flex flex-col gap-3">
+                <a href="tel:+918148133644" class="py-2 text-sm font-medium text-pink-700 tabular-nums">Call +91 81481 33644</a>
                 <a href="../calculator.html"
-                    class="w-full py-3 rounded-full bg-gradient-to-r from-orange-500 via-pink-600 to-fuchsia-600 hover:from-orange-600 hover:via-pink-700 hover:to-fuchsia-700 text-white text-center text-sm font-semibold shadow-md shadow-pink-500/20">
+                    class="w-full py-3.5 rounded-full bg-gradient-to-r from-orange-500 via-pink-600 to-fuchsia-600 hover:from-orange-600 hover:via-pink-700 hover:to-fuchsia-700 text-white text-center text-sm font-semibold shadow-md shadow-pink-500/20">
                     Get Free Quote
                 </a>
             </div>
@@ -373,7 +375,7 @@
                         Get in touch with our team of experts
                     </h2>
                     <p class="mt-2 text-sm text-white/95">
-                        MNRE &amp; TANGEDCO Empanelled Solar EPC • Serving Tamil Nadu &amp; Kerala
+                        MNRE &amp; TANGEDCO Empanelled Solar EPC • Projects across India
                     </p>
                 </div>
 
@@ -416,7 +418,7 @@
                     </a>
                     <p class="text-sm text-purple-200/75 leading-relaxed max-w-sm">
                         Providing innovative solar solutions for homes, industries, and government infrastructure.
-                        Committed to a sustainable future across South India.
+                        Committed to a sustainable future across India.
                     </p>
                     <address class="not-italic text-xs text-purple-300/65 leading-relaxed max-w-sm space-y-2">
                         <p><span class="text-pink-300">Registered office:</span> No. 69/27A, First Pillaiyar Koil Street, Lakshmipuram, Chrompet, Chennai – 600 044</p>
@@ -456,6 +458,7 @@
                 <div class="lg:col-span-2 space-y-3.5 text-sm">
                     <div class="text-white font-semibold tracking-tight mb-4">Company</div>
                     <ul class="space-y-3">
+                        <li><a href="../index.html" class="hover:text-pink-300 transition">Home</a></li>
                         <li><a href="../about-us.html" class="hover:text-pink-300 transition">About Us</a></li>
                         <li><a href="../residential.html" class="hover:text-amber-300 transition">Residential Rooftop</a></li>
                         <li><a href="../calculator.html" class="text-amber-400 hover:text-pink-400 font-medium transition">Solar Calculator</a></li>
@@ -491,7 +494,7 @@
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape') setMenu(false);
         });
-        window.matchMedia('(min-width: 1024px)').addEventListener('change', event => {
+        window.matchMedia('(min-width: 1280px)').addEventListener('change', event => {
             if (event.matches) setMenu(false);
         });
         document.querySelectorAll('.magnetic-btn').forEach(button => {

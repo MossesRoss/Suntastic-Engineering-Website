@@ -1,8 +1,8 @@
 window.caseStudiesData = {
     trustMetrics: [
         { value: "MES S-Class", label: "Empanelled · TN PWD & Highways A-Class" },
-        { value: "7.47 MWp", label: "Diu solar plant inaugurated by Hon'ble PM Narendra Modi" },
-        { value: "35+ MW Utility", label: "5+ MW rooftop solar installed" },
+        { value: "50+ MW", label: "Cumulative megawatt projects completed" },
+        { value: "25,000+", label: "Solar & lighting installations delivered" },
         { value: "2,000+", label: "PM Surya Ghar & Soura subsidy beneficiaries" }
     ],
     studies: [
@@ -40,7 +40,7 @@ window.caseStudiesData = {
             ],
             cta: {
                 label: "Request a Free Factory/Campus Solar ROI Assessment",
-                href: "/commercial-industrial.html#consultation",
+                href: "commercial-industrial.html#consultation",
                 eyebrow: "For factories and campuses"
             },
             metrics: { monthlySavingsInr: null, paybackYears: null, commissioningDays: null, clientQuote: null, beforeAfter: null },
@@ -76,9 +76,9 @@ window.caseStudiesData = {
             ],
             cta: {
                 label: "Check Your PM Surya Ghar Subsidy & Roof Savings",
-                href: "/calculator.html",
+                href: "calculator.html",
                 secondaryLabel: "Request a Home Site Visit",
-                secondaryHref: "/residential.html#consultation",
+                secondaryHref: "residential.html#consultation",
                 eyebrow: "For homeowners"
             },
             metrics: { monthlySavingsInr: null, paybackYears: null, commissioningDays: null, clientQuote: null, beforeAfter: null },
@@ -122,7 +122,7 @@ window.caseStudiesData = {
             ],
             cta: {
                 label: "Request Our EPC & BESS Capability Deck",
-                href: "/commercial-industrial.html#consultation",
+                href: "commercial-industrial.html#consultation",
                 eyebrow: "For utility and open-access projects"
             },
             metrics: { monthlySavingsInr: null, paybackYears: null, commissioningDays: null, clientQuote: null, beforeAfter: null },
@@ -161,7 +161,7 @@ window.caseStudiesData = {
             ],
             cta: {
                 label: "Request Our EPC & BESS Capability Deck",
-                href: "/commercial-industrial.html#consultation",
+                href: "commercial-industrial.html#consultation",
                 eyebrow: "For defense and public-sector projects"
             },
             metrics: { monthlySavingsInr: null, paybackYears: null, commissioningDays: null, clientQuote: null, beforeAfter: null },
@@ -198,7 +198,7 @@ window.caseStudiesData = {
             ],
             cta: {
                 label: "Request Our EPC & BESS Capability Deck",
-                href: "/commercial-industrial.html#consultation",
+                href: "commercial-industrial.html#consultation",
                 eyebrow: "For utility, storage and grid projects"
             },
             metrics: { monthlySavingsInr: null, paybackYears: null, commissioningDays: null, clientQuote: null, beforeAfter: null },
@@ -214,7 +214,7 @@ window.caseStudiesData = {
             location: "Coimbatore District, Tamil Nadu",
             capacity: "20,000+ LED street lights",
             headline: "Public lighting across Coimbatore municipalities and town panchayats",
-            href: "/commercial-industrial.html#consultation"
+            href: "commercial-industrial.html#consultation"
         },
         {
             id: "kerala-kusum",
@@ -225,7 +225,7 @@ window.caseStudiesData = {
             capacity: "800+ PM-KUSUM Component C pumping systems",
             headline: "Solar water pumping alongside Kerala institutional installations",
             detail: "Also listed: Thrissur Corporation (150 kWp) and KILA Institute (70 kWp).",
-            href: "/commercial-industrial.html#consultation"
+            href: "commercial-industrial.html#consultation"
         }
     ]
 };
