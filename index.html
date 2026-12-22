@@ -109,8 +109,8 @@
 
         /* Premium full-bleed homepage hero */
         #home-hero {
-            min-height: 680px;
-            height: calc(100svh - 80px);
+            min-height: min(680px, calc(100svh - 5rem));
+            height: calc(100svh - 5rem);
             max-height: 820px;
         }
 
@@ -184,8 +184,8 @@
 
         @media (max-width: 767px) {
             #home-hero {
-                min-height: 620px;
-                height: calc(100svh - 72px);
+                min-height: min(620px, calc(100svh - 5rem));
+                height: calc(100svh - 5rem);
                 max-height: 720px;
             }
 
