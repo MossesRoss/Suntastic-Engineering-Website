@@ -1326,42 +1326,27 @@
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-pink-600">Customer stories</p>
                 <h2 class="mt-2 text-3xl font-semibold tracking-tight text-indigo-950">Reviews, in their own words.</h2>
                 <p class="mt-3 text-sm leading-relaxed text-slate-600">
-                    Watch customer video reviews. Add MP4 files to <code>videos/reviews/</code> using the filenames below.
+                    Hear directly from our customers as their stories come into view.
                 </p>
             </div>
             <div class="grid gap-5 md:grid-cols-3">
                 <article class="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
-                    <video data-review-video class="hidden aspect-video w-full bg-indigo-950" controls preload="metadata" playsinline aria-label="Customer video review 1">
+                    <video data-review-video muted playsinline controls preload="metadata"
+                        class="hidden h-[520px] w-full object-contain bg-indigo-950" aria-label="Customer video review 1">
                         <source src="videos/reviews/review-01.mp4" type="video/mp4" />
                     </video>
-                    <div data-review-placeholder class="flex aspect-video flex-col items-center justify-center bg-indigo-950 px-5 text-center text-white">
-                        <i class="fa-solid fa-circle-play mb-3 text-3xl text-pink-300" aria-hidden="true"></i>
-                        <p class="text-sm font-semibold">Add the first customer review</p>
-                        <code class="mt-2 text-xs text-indigo-200">videos/reviews/review-01.mp4</code>
-                    </div>
-                    <h3 class="p-4 text-sm font-semibold">Customer review 01</h3>
                 </article>
                 <article class="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
-                    <video data-review-video class="hidden aspect-video w-full bg-indigo-950" controls preload="metadata" playsinline aria-label="Customer video review 2">
+                    <video data-review-video muted playsinline controls preload="metadata"
+                        class="hidden h-[520px] w-full object-contain bg-indigo-950" aria-label="Customer video review 2">
                         <source src="videos/reviews/review-02.mp4" type="video/mp4" />
                     </video>
-                    <div data-review-placeholder class="flex aspect-video flex-col items-center justify-center bg-indigo-950 px-5 text-center text-white">
-                        <i class="fa-solid fa-circle-play mb-3 text-3xl text-pink-300" aria-hidden="true"></i>
-                        <p class="text-sm font-semibold">Add another customer review</p>
-                        <code class="mt-2 text-xs text-indigo-200">videos/reviews/review-02.mp4</code>
-                    </div>
-                    <h3 class="p-4 text-sm font-semibold">Customer review 02</h3>
                 </article>
                 <article class="overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
-                    <video data-review-video class="hidden aspect-video w-full bg-indigo-950" controls preload="metadata" playsinline aria-label="Customer video review 3">
+                    <video data-review-video muted playsinline controls preload="metadata"
+                        class="hidden h-[520px] w-full object-contain bg-indigo-950" aria-label="Customer video review 3">
                         <source src="videos/reviews/review-03.mp4" type="video/mp4" />
                     </video>
-                    <div data-review-placeholder class="flex aspect-video flex-col items-center justify-center bg-indigo-950 px-5 text-center text-white">
-                        <i class="fa-solid fa-circle-play mb-3 text-3xl text-pink-300" aria-hidden="true"></i>
-                        <p class="text-sm font-semibold">Add another customer review</p>
-                        <code class="mt-2 text-xs text-indigo-200">videos/reviews/review-03.mp4</code>
-                    </div>
-                    <h3 class="p-4 text-sm font-semibold">Customer review 03</h3>
                 </article>
             </div>
         </div>
@@ -2856,18 +2841,58 @@
             counterObserver.observe(counter);
         });
 
-        document.querySelectorAll('[data-review-video]').forEach(video => {
-            const placeholder = video.parentElement.querySelector('[data-review-placeholder]');
+        const reviewVideos = document.querySelectorAll('[data-review-video]');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reviewSection = document.querySelector('#customer-reviews');
+        let currentReviewIndex = 0;
+        let reviewSectionVisible = false;
+
+        const playReview = index => {
+            currentReviewIndex = index;
+            reviewVideos.forEach((video, videoIndex) => {
+                if (videoIndex !== index) video.pause();
+            });
+            reviewVideos[index].play().catch(error => {
+                console.warn('Unable to autoplay customer review video.', error);
+            });
+        };
+
+        reviewVideos.forEach((video, index) => {
             video.addEventListener('loadedmetadata', () => {
                 video.classList.remove('hidden');
-                placeholder.classList.add('hidden');
             });
             video.addEventListener('error', () => {
-                video.classList.add('hidden');
-                placeholder.classList.remove('hidden');
+                video.classList.remove('hidden');
+            });
+            video.addEventListener('play', () => {
+                currentReviewIndex = index;
+                reviewVideos.forEach((otherVideo, otherIndex) => {
+                    if (otherIndex !== index) otherVideo.pause();
+                });
+            });
+            video.addEventListener('ended', () => {
+                if (!reviewSectionVisible) return;
+                if (index < reviewVideos.length - 1) {
+                    playReview(index + 1);
+                } else {
+                    currentReviewIndex = 0;
+                }
             });
             video.load();
         });
+
+        if ('IntersectionObserver' in window) {
+            const reviewObserver = new IntersectionObserver(([entry]) => {
+                reviewSectionVisible = entry.isIntersecting;
+                if (reviewSectionVisible && !prefersReducedMotion) {
+                    playReview(currentReviewIndex);
+                } else if (!reviewSectionVisible) {
+                    reviewVideos.forEach(video => video.pause());
+                }
+            }, { threshold: 0.35 });
+
+            reviewObserver.observe(reviewSection);
+        }
     </script>
     <script src="case-studies/case-studies-data.js" defer></script>
     <script src="case-studies/case-studies.js" defer></script>
