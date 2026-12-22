@@ -160,6 +160,51 @@
             backdrop-filter: blur(16px);
         }
 
+        .hero-dot {
+            display: inline-flex;
+            width: 24px;
+            height: 24px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            transition: background-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .hero-dot::before {
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.5);
+            content: '';
+            transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        .hero-dot:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-dot:hover::before {
+            background: #fff;
+            transform: scale(1.15);
+        }
+
+        .hero-dot.is-active {
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+        }
+
+        .hero-dot.is-active::before {
+            width: 7px;
+            height: 7px;
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.65);
+        }
+
+        .hero-dot:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
         .hero-scroll-cue {
             animation: heroCue 2.2s ease-in-out infinite;
         }
@@ -223,8 +268,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .hero-enter,
-            .hero-scroll-cue,
-            .hero-dot-fill {
+            .hero-scroll-cue {
                 animation: none !important;
             }
         }
@@ -399,21 +443,6 @@
             z-index: 1;
             object-fit: contain !important;
             transform: none !important;
-        }
-
-        @keyframes pillProgress {
-            from {
-                transform: scaleX(0);
-            }
-
-            to {
-                transform: scaleX(1);
-            }
-        }
-
-        .hero-dot-fill {
-            transform-origin: left center;
-            animation: pillProgress 4500ms linear forwards;
         }
 
         /* Cursor-Tracked Solar Spectrum Spotlight Cards */
@@ -901,7 +930,6 @@
 
         /* Mobile/launch fixes */
         html { scroll-padding-top: 96px; }
-        .hero-dot { height: 26px !important; border-top: 10px solid transparent !important; border-bottom: 10px solid transparent !important; background-clip: padding-box; }
         .wa-float { bottom: max(1.5rem, env(safe-area-inset-bottom)) !important; right: max(1.5rem, env(safe-area-inset-right)) !important; }
 
         /* Large-screen scale-up (>=1700px wide, e.g. 1920 at 100%) */
@@ -1181,21 +1209,19 @@
                             <span id="hero-caption-right" class="hidden sm:inline text-xs font-medium text-amber-200 transition-opacity duration-300">
                                 Utility &amp; Industrial EPC
                             </span>
-                            <div class="flex items-center gap-1.5" role="tablist" aria-label="Solution product slides">
+                            <div class="flex items-center gap-0.5" role="group" aria-label="Choose a solution slide">
                                 <button type="button" data-slide="0" aria-label="Megawatt Scale"
-                                    class="hero-dot relative overflow-hidden w-7 h-1.5 rounded-full bg-white/30 transition-all duration-300">
-                                    <span class="hero-dot-fill block w-full h-full bg-gradient-to-r from-amber-400 via-pink-500 to-fuchsia-500 rounded-full"></span>
-                                </button>
-                                <button type="button" data-slide="1" aria-label="On-Grid"
-                                    class="hero-dot relative overflow-hidden w-2 h-1.5 rounded-full bg-white/40 hover:bg-pink-300 transition-all duration-300"></button>
-                                <button type="button" data-slide="2" aria-label="Off-Grid"
-                                    class="hero-dot relative overflow-hidden w-2 h-1.5 rounded-full bg-white/40 hover:bg-pink-300 transition-all duration-300"></button>
-                                <button type="button" data-slide="3" aria-label="Hybrid"
-                                    class="hero-dot relative overflow-hidden w-2 h-1.5 rounded-full bg-white/40 hover:bg-pink-300 transition-all duration-300"></button>
-                                <button type="button" data-slide="4" aria-label="Substations"
-                                    class="hero-dot relative overflow-hidden w-2 h-1.5 rounded-full bg-white/40 hover:bg-pink-300 transition-all duration-300"></button>
-                                <button type="button" data-slide="5" aria-label="BESS"
-                                    class="hero-dot relative overflow-hidden w-2 h-1.5 rounded-full bg-white/40 hover:bg-pink-300 transition-all duration-300"></button>
+                                    aria-pressed="true" class="hero-dot is-active"></button>
+                                <button type="button" data-slide="1" aria-label="On-Grid" aria-pressed="false"
+                                    class="hero-dot"></button>
+                                <button type="button" data-slide="2" aria-label="Off-Grid" aria-pressed="false"
+                                    class="hero-dot"></button>
+                                <button type="button" data-slide="3" aria-label="Hybrid" aria-pressed="false"
+                                    class="hero-dot"></button>
+                                <button type="button" data-slide="4" aria-label="Substations" aria-pressed="false"
+                                    class="hero-dot"></button>
+                                <button type="button" data-slide="5" aria-label="BESS" aria-pressed="false"
+                                    class="hero-dot"></button>
                             </div>
                         </div>
                     </div>
@@ -2551,13 +2577,9 @@
                 });
 
                 dots.forEach((dot, i) => {
-                    if (i === currentIndex) {
-                        dot.className = 'hero-dot relative overflow-hidden w-7 h-1.5 rounded-full bg-white/30 transition-all duration-300';
-                        dot.innerHTML = '<span class="hero-dot-fill block w-full h-full bg-gradient-to-r from-amber-400 via-pink-500 to-fuchsia-500 rounded-full"></span>';
-                    } else {
-                        dot.className = 'hero-dot relative overflow-hidden w-2 h-1.5 rounded-full bg-white/40 hover:bg-pink-300 transition-all duration-300';
-                        dot.innerHTML = '';
-                    }
+                    const active = i === currentIndex;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-pressed', String(active));
                 });
 
                 const meta = slideMeta[currentIndex];
